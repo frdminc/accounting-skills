@@ -1,0 +1,3 @@
+id,account_id,date,amount,direction,currency,name,merchant_name,description,pending,category,account_last4,institution
+synthetic-0107,synthetic-acct-acme-0003,2026-04-12,800.00,in,USD,CLIENT PAYMENT INV-1002,Example Client Co,CLIENT PAYMENT INV-1002,false,{},0003,Example Bank
+synthetic-0108,synthetic-acct-acme-0003,2026-04-15,-30.00,out,USD,CLOUD HOSTING MONTHLY,Example Cloud Hosting,CLOUD HOSTING MONTHLY,false,{},0003,Example Bank

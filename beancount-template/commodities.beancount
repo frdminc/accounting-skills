@@ -1,0 +1,7 @@
+; Commodities used by this ledger.
+; Add one `commodity` directive per currency or security, for example:
+;   2000-01-01 commodity VTSAX
+;     name: "Example Total Market Index Fund"
+
+2000-01-01 commodity USD
+  name: "US Dollar"

@@ -1,0 +1,10 @@
+option "title" "Example Multi-Entity Ledger"
+option "operating_currency" "USD"
+
+include "commodities.beancount"
+include "accounts.beancount"
+include "transactions/*.beancount"
+include "prices/prices.beancount"
+
+plugin "beancount.plugins.leafonly"
+plugin "beancount.plugins.check_commodity"

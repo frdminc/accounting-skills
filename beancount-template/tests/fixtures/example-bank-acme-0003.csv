@@ -1,0 +1,4 @@
+id,account_id,date,amount,direction,currency,name,merchant_name,description,pending,category,account_last4,institution
+fake-xfer-acme-in, ,2026-04-03,150.00,in,USD,TRANSFER FROM CHECKING FAKE,,TRANSFER FROM CHECKING FAKE,false,TRANSFER_IN,0003,Example Bank
+fake-acme-client, ,2026-04-12,800.00,in,USD,CLIENT PAYMENT INV-FAKE,Example Client Co,CLIENT PAYMENT INV-FAKE,false,{},0003,Example Bank
+fake-acme-saas, ,2026-04-15,-30.00,out,USD,CLOUD HOSTING MONTHLY FAKE,Example Cloud Hosting,CLOUD HOSTING MONTHLY FAKE,false,{},0003,Example Bank

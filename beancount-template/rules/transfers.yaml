@@ -1,0 +1,55 @@
+# Auto-match transfers: same amount, opposite sign, 0..window_days apart.
+# Account pairs are configurable. Optional name_regex is applied to each
+# side's merchant/name/description (skip the side if it does not match).
+# The importer also prefers a candidate whose name mentions the other
+# account's institution (tie-break when several rows share an amount).
+#
+# A matched pair becomes one Beancount transaction with both ids
+# (plaid_id and plaid_id_match). Dedupe scans both.
+#
+# Unmatched rows that look like transfers are tagged #transfer-review
+# and listed in reviews/unmatched-transfers.txt.
+#
+# The importer reads this file (rules/transfers.yaml). transfers.example.yaml is a pristine copy.
+
+window_days: 5
+
+pairs:
+  - id: checking-savings
+    accounts:
+      - Assets:ExampleBank:Checking
+      - Assets:ExampleBank:Savings
+
+  - id: checking-acme-business
+    accounts:
+      - Assets:ExampleBank:Checking
+      - Assets:ExampleBank:AcmeConsulting
+
+  - id: checking-brokerage
+    accounts:
+      - Assets:ExampleBank:Checking
+      - Assets:ExampleBrokerage:RothIRA:Cash
+
+  - id: checking-card-rewards
+    accounts:
+      - Assets:ExampleBank:Checking
+      - Liabilities:ExampleCard:Rewards-0001
+    name_regex:
+      Assets:ExampleBank:Checking: '(?i)EPAY|AUTOPAY|AUTO\s*PAY|ONLINE\s*PMT|ONLINE\s*PAYMENT|\bCARD\b'
+      Liabilities:ExampleCard:Rewards-0001: '(?i)PAYMENT|THANK\s*YOU|AUTOPAY|EPAY'
+
+  - id: checking-card-cashback
+    accounts:
+      - Assets:ExampleBank:Checking
+      - Liabilities:ExampleCard:Cashback-0002
+    name_regex:
+      Assets:ExampleBank:Checking: '(?i)EPAY|AUTOPAY|AUTO\s*PAY|ONLINE\s*PMT|ONLINE\s*PAYMENT|\bCARD\b'
+      Liabilities:ExampleCard:Cashback-0002: '(?i)PAYMENT|PYMT|THANK\s*YOU|AUTOPAY|EPAY'
+
+review:
+  # Asset-side rows that look like transfers, not generic "payment" checkouts.
+  name_regex: '(?i)XFER|\bTRANSFER\b|EPAY|AUTOPAY|AUTO\s*PAY|ONLINE\s*PMT|ONLINE\s*PAYMENT'
+  category_regex: 'TRANSFER_IN|TRANSFER_OUT'
+  # Liability/loan bill payments (including "THANK YOU" / PAYMENT).
+  liability_name_regex: '(?i)THANK\s*YOU|\bPAYMENT\b|AUTOPAY|EPAY'
+  liability_category_regex: 'CREDIT_CARD_PAYMENT|LOAN_PAYMENTS'

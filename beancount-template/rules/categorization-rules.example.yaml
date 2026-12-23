@@ -1,0 +1,146 @@
+# Merchant/name regex -> Beancount account (synthetic example).
+# First matching rule wins. Matching is against "merchant" then "name"
+# (use (?i) for case-insensitive).
+#
+# Optional filters on a rule:
+#   source:      only apply when the row's own account equals this (or matches
+#                it as a regex when source_regex: true)
+#   amount:      exact signed amount after the per-account sign convention
+#   direction:   in (amount > 0) or out (amount < 0)
+# Optional effects:
+#   meta:        extra transaction metadata, e.g. review: "business-guess"
+#   resolves_transfer: true clears #transfer-review; implied when the account
+#                is Assets/Liabilities/Equity.
+#
+# Review metadata (list the backlog with queries/review-backlog.bql):
+#   business-guess   business assignment is a guess; owner to confirm
+#   personal-guess   personal is a guess (could be business or mixed use)
+#   personal-review  personal by default, but could be a business supply
+#   evidence         assignment backed by a receipt/email cited in `evidence`
+#
+# Review workflow:
+#   1. Import (scripts/import_plaid.py). Rows no rule matches go to
+#      Expenses:Uncategorized / Income:Uncategorized.
+#   2. Run queries/review-backlog.bql and reviews/unmatched-transfers.txt.
+#   3. Propose categories (rules or AI suggestions) to the owner; never write
+#      judgment calls silently.
+#   4. Record owner decisions as rules (specific rules first: source + amount
+#      before generic vendor rules) and re-apply them to the entries.
+#   5. Remove `review:` metadata and change `!` to `*` once resolved.
+#
+# The importer reads rules/rules.yaml; this example file is the template.
+
+rules:
+  # ---------------------------------------------------------------------------
+  # Transfers and funding the matcher cannot pair (same-sign or unlinked side)
+  # ---------------------------------------------------------------------------
+
+  # Bank-funded processor checkouts: the processor shows the purchase and the
+  # bank shows the funding pull (both negative), so the bank leg funds the
+  # processor balance and the processor row carries the expense.
+  - match: '(?i)EXAMPLEPAY'
+    source: Assets:ExampleBank:Checking
+    direction: out
+    account: Assets:ExamplePay:Cash
+    meta: {transfer_kind: "processor-funding"}
+
+  # Processor installment pulls that fund Pay-in-4 repayments. Specific
+  # (source + amount) rules must come before generic rules.
+  - match: '(?i)EXAMPLEPAY INST XFER'
+    source: Assets:ExampleBank:Checking
+    amount: "-25.00"
+    account: Assets:ExamplePay:Cash
+    meta: {transfer_kind: "payin4-funding"}
+
+  # Card-side payment whose bank-side row has not posted: park in clearing.
+  - match: '(?i)PAYMENT.*THANK YOU|AUTOPAY PAYMENT'
+    source_regex: true
+    source: '^Liabilities:'
+    direction: in
+    account: Assets:Transfers:InTransit
+    meta: {transfer_kind: "card-payment-awaiting-bank-side"}
+
+  # Bank-side card payment whose card-side row has not posted: park in clearing.
+  - match: '(?i)EPAY|AUTOPAY|CARD ONLINE PAYMENT'
+    source: Assets:ExampleBank:Checking
+    direction: out
+    account: Assets:Transfers:InTransit
+    meta: {transfer_kind: "card-payment-awaiting-card-side"}
+
+  # Deposit-verification micro-deposits.
+  - match: '(?i)ACCT\s*VERIFY'
+    account: Equity:Transfers
+    meta: {transfer_kind: "account-verification"}
+
+  # ---------------------------------------------------------------------------
+  # Owner money between personal accounts and a business account
+  # ---------------------------------------------------------------------------
+  - match: '(?i)OWNER CONTRIBUTION|TRANSFER FROM PERSONAL'
+    source: Assets:ExampleBank:AcmeConsulting
+    direction: in
+    account: Equity:AcmeConsulting:OwnerContributions
+    resolves_transfer: true
+    meta: {transfer_kind: "owner-contribution"}
+
+  # Personal purchases paid from a business account are owner draws.
+  - match: '(?i)ONLINE MARKETPLACE|BIG BOX STORE'
+    source: Assets:ExampleBank:AcmeConsulting
+    direction: out
+    account: Equity:AcmeConsulting:OwnerDraws
+    resolves_transfer: true
+    meta: {transfer_kind: "owner-draw", evidence: "owner decision: personal purchase paid from business account"}
+
+  # ---------------------------------------------------------------------------
+  # Business income
+  # ---------------------------------------------------------------------------
+  - match: '(?i)CLIENT PAYMENT|INVOICE'
+    source: Assets:ExampleBank:AcmeConsulting
+    direction: in
+    account: Income:AcmeConsulting:Revenue
+
+  - match: '(?i)CLUB DUES|MEMBERSHIP DUES'
+    direction: in
+    account: Income:NorthsideClub:Revenue
+    meta: {review: "business-guess"}
+
+  # ---------------------------------------------------------------------------
+  # Business expenses
+  # ---------------------------------------------------------------------------
+  - match: '(?i)CLOUD HOSTING|CODE REPO|SAAS'
+    source: Assets:ExampleBank:AcmeConsulting
+    direction: out
+    account: Expenses:AcmeConsulting:Other:Software
+
+  - match: '(?i)OFFICE SUPPLY'
+    source: Assets:ExampleBank:AcmeConsulting
+    direction: out
+    account: Expenses:AcmeConsulting:Supplies
+
+  - match: '(?i)PRINT SHOP|FLYERS'
+    account: Expenses:NorthsideClub:Advertising
+    meta: {review: "business-guess"}
+
+  # ---------------------------------------------------------------------------
+  # Personal (default for household spending)
+  # ---------------------------------------------------------------------------
+  - match: '(?i)COFFEE|CAFE'
+    account: Expenses:Personal:Dining
+
+  - match: '(?i)GROCERY|SUPERMARKET'
+    account: Expenses:Personal:Groceries
+
+  - match: '(?i)STREAMING|MUSIC SERVICE'
+    account: Expenses:Personal:Subscriptions
+
+  - match: '(?i)MOBILE CARRIER|PHONE BILL'
+    account: Expenses:Personal:Utilities
+    meta: {review: "personal-guess"}
+
+  - match: '(?i)ONLINE MARKETPLACE|BIG BOX STORE'
+    account: Expenses:Personal:Shopping
+    meta: {review: "personal-review"}
+
+  - match: '(?i)INTEREST CHARGE'
+    source_regex: true
+    source: '^Liabilities:'
+    account: Expenses:Personal:Interest

@@ -1,0 +1,32 @@
+# Virtualenv
+.venv/
+venv/
+
+# Raw Finance/Plaid drops (may contain personal data); synthetic examples are kept
+imports/*
+!imports/plaid/
+imports/plaid/*
+!imports/plaid/.gitkeep
+!imports/plaid/examples/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# Beancount / Fava caches
+*.cache
+.beancount.cache
+.bean-check.cache
+__beancount_cache__/
+
+# Backups
+*.tgz
+*.tgz.age
+
+# Editor / OS
+.DS_Store
+*.swp
+*~

@@ -1,0 +1,2 @@
+id,account_id,date,amount,direction,currency,name,merchant_name,description,pending,category,account_last4,institution
+synthetic-0106,synthetic-acct-savings-0002,2026-04-03,200.00,in,USD,TRANSFER FROM CHECKING,Example Bank,TRANSFER FROM CHECKING,false,TRANSFER_IN,0002,Example Bank

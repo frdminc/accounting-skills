@@ -1,0 +1,7 @@
+id,account_id,date,amount,direction,currency,name,merchant_name,description,pending,category,account_last4,institution
+synthetic-0101,synthetic-acct-checking-0001,2026-04-02,-18.25,out,USD,EXAMPLE COFFEE SHOP,Example Coffee,EXAMPLE COFFEE SHOP,false,{},0001,Example Bank
+synthetic-0102,synthetic-acct-checking-0001,2026-04-03,-200.00,out,USD,TRANSFER TO SAVINGS,Example Bank,TRANSFER TO SAVINGS,false,TRANSFER_OUT,0001,Example Bank
+synthetic-0103,synthetic-acct-checking-0001,2026-04-06,-9.99,out,USD,PENDING EXAMPLE CHARGE,Pending Merchant,PENDING EXAMPLE CHARGE,true,{},0001,Example Bank
+synthetic-0104,synthetic-acct-checking-0001,2026-04-08,-42.00,out,USD,UNKNOWN EXAMPLE MERCHANT,Mystery Shop,UNKNOWN EXAMPLE MERCHANT,false,{},0001,Example Bank
+synthetic-0105,synthetic-acct-checking-0001,2026-04-10,-150.00,out,USD,EXAMPLE CARD EPAY,Example Card,EXAMPLE CARD EPAY,false,{},0001,Example Bank
+synthetic-0015,synthetic-acct-checking-0001,2026-02-20,-6.50,out,USD,EXAMPLE COFFEE,Example Coffee,COFFEE SHOP,false,{},0001,Example Bank

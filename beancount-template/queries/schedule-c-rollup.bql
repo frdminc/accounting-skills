@@ -1,0 +1,9 @@
+SELECT
+  root(account, 2) AS entity,
+  open_meta(account, 'schedule_c_line') AS line,
+  year,
+  sum(number) AS amount,
+  currency
+WHERE account ~ '^(Income|Expenses):'
+GROUP BY 1, 2, 3, 5
+ORDER BY 1, 2, 3;

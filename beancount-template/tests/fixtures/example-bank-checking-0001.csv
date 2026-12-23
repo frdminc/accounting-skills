@@ -1,0 +1,7 @@
+id,account_id,date,amount,direction,currency,name,merchant_name,description,pending,category,account_last4,institution
+fake-xfer-chk-sav, ,2026-04-01,-200.00,out,USD,TRANSFER TO SAVINGS FAKE,,TRANSFER TO SAVINGS FAKE,false,TRANSFER_OUT,0001,Example Bank
+fake-xfer-chk-acme, ,2026-04-02,-150.00,out,USD,TRANSFER TO ACME BUSINESS FAKE,,TRANSFER TO ACME BUSINESS FAKE,false,TRANSFER_OUT,0001,Example Bank
+fake-epay-rewards, ,2026-04-10,-80.00,out,USD,EXAMPLE CARD EPAY FAKE,,EXAMPLE CARD EPAY FAKE,false,{},0001,Example Bank
+fake-vg-contrib, ,2026-05-02,-400.00,out,USD,EXAMPLE BROKERAGE CONTRIBUTION FAKE,,EXAMPLE BROKERAGE CONTRIBUTION FAKE,false,{},0001,Example Bank
+fake-epay-orphan, ,2026-07-01,-33.00,out,USD,EXAMPLE CARD EPAY ORPHAN FAKE,,EXAMPLE CARD EPAY ORPHAN FAKE,false,{},0001,Example Bank
+fake-chk-spend, ,2026-04-20,-22.00,out,USD,UNKNOWN CHECKING SPEND FAKE,,UNKNOWN CHECKING SPEND FAKE,false,{},0001,Example Bank

@@ -1,0 +1,3 @@
+id,account_id,date,amount,direction,currency,name,merchant_name,description,pending,category,account_last4,institution
+fake-xfer-sav-in, ,2026-04-01,200.00,in,USD,TRANSFER FROM CHECKING FAKE,,TRANSFER FROM CHECKING FAKE,false,TRANSFER_IN,0002,Example Bank
+fake-sav-orphan, ,2026-07-03,44.00,in,USD,TRANSFER FROM SOMEWHERE FAKE,,TRANSFER FROM SOMEWHERE FAKE,false,TRANSFER_IN,0002,Example Bank

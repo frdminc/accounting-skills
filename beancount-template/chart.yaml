@@ -1,0 +1,149 @@
+# Single source of truth for accounts.beancount.
+# To rename or add a business: edit the businesses list and run `just gen-accounts`.
+# Do not edit accounts.beancount by hand.
+#
+# Entity names here are synthetic examples:
+#   Personal        the owner's personal finances
+#   AcmeConsulting  a Schedule C sole proprietorship / single-member LLC
+#   NorthsideClub   a second Schedule C DBA
+
+open_date: 2000-01-01
+operating_currency: USD
+
+# Bank, processor and brokerage accounts. Naming convention: institution, then
+# Checking/Savings or the business name; cards are issuer + product + last 4
+# (use a placeholder such as 0001 in shared copies).
+assets:
+  - account: Assets:ExampleBank:Checking
+    institution: Example Bank
+    product: Checking
+    source: finance
+  - account: Assets:ExampleBank:Savings
+    institution: Example Bank
+    product: Savings
+    source: finance
+  - account: Assets:ExampleBank:AcmeConsulting
+    institution: Example Bank
+    product: Business Checking
+    source: finance
+    business: AcmeConsulting
+  - account: Assets:ExamplePay:Cash
+    institution: ExamplePay
+    product: Cash
+    source: finance
+  - account: Assets:ExampleBrokerage:RothIRA:Cash
+    institution: Example Brokerage
+    product: Roth IRA Cash
+    source: finance
+  - account: Assets:ExampleBrokerage:RothIRA:Securities
+    institution: Example Brokerage
+    product: Roth IRA Securities
+    source: finance
+
+liabilities:
+  - account: Liabilities:ExampleCard:Rewards-0001
+    institution: Example Card
+    product: Rewards
+    source: finance
+  - account: Liabilities:ExampleCard:Cashback-0002
+    institution: Example Card
+    product: Cashback
+    source: finance
+  # Buy-now-pay-later balance. An installment row on the processor balance
+  # repays this liability; it is not an expense (the original purchase is).
+  - account: Liabilities:ExamplePay:PayIn4
+    institution: ExamplePay
+    product: Pay in 4
+    source: finance
+
+# One income and expense tree per Schedule C business.
+businesses:
+  - name: AcmeConsulting
+    description: Acme Consulting (sole proprietorship / single-member LLC)
+  - name: NorthsideClub
+    description: Northside Club (second Schedule C DBA)
+
+# Per-business income account (Schedule C gross receipts, line 1).
+income_suffix: Revenue
+income_schedule_c_line: "L1"
+
+# Schedule C expense categories. Each open gets metadata schedule_c_line
+# so totals roll up per line (Other subaccounts stay on L27a).
+# Confirm line numbers against the IRS form for the tax year.
+schedule_c:
+  - name: Advertising
+    line: L8
+  - name: Car
+    line: L9
+  - name: Commissions
+    line: L10
+  - name: ContractLabor
+    line: L11
+  - name: Depreciation
+    line: L13
+  - name: Insurance
+    line: L15
+  - name: Interest
+    line: L16
+  - name: LegalProfessional
+    line: L17
+  - name: Office
+    line: L18
+  - name: Rent
+    line: L20
+  - name: Repairs
+    line: L21
+  - name: Supplies
+    line: L22
+  - name: TaxesLicenses
+    line: L23
+  - name: Travel
+    line: L24a
+  - name: Meals
+    line: L24b
+  - name: Utilities
+    line: L25
+  - name: Wages
+    line: L26
+  - name: Other
+    line: L27a
+    subaccounts:
+      - Software
+      - BankFees
+      - Education
+
+personal_expenses:
+  - Groceries
+  - Dining
+  - Housing
+  - Utilities
+  - Transport
+  - Health
+  - Shopping
+  - Subscriptions
+  - Fees
+  - Misc
+  - Entertainment
+  - Donations
+  - Interest
+  - Education
+
+other_accounts:
+  - Expenses:Uncategorized
+  - Income:Uncategorized
+  - Income:Personal:Interest
+  - Income:Personal:Dividends
+  - Income:Personal:Gifts
+  - Income:Personal:OtherDeposits
+  - Equity:Transfers
+  - Equity:OpeningBalances
+  # Clearing account: one side of a transfer or card payment whose other side
+  # has not posted yet (or came from an unlinked account). Nets to zero once
+  # both sides land; a nonzero balance at period end is an open item.
+  - Assets:Transfers:InTransit
+  # Owner money moved between personal accounts and a sole-prop/DBA business:
+  # not income or expense.
+  - Equity:AcmeConsulting:OwnerContributions
+  - Equity:AcmeConsulting:OwnerDraws
+  - Equity:NorthsideClub:OwnerContributions
+  - Equity:NorthsideClub:OwnerDraws

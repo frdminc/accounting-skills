@@ -1,0 +1,3 @@
+id,liability_id,date,amount,direction,currency,name,merchant_name,description,pending,category,account_last4,institution
+fake-cashback-pmt, ,2026-08-01,-60.00,out,USD,CASHBACK CARD PAYMENT FAKE,,CASHBACK CARD PAYMENT FAKE,false,CREDIT_CARD_PAYMENT,0005,Example Card
+fake-cashback-charge, ,2026-08-03,-15.00,out,USD,UNKNOWN CASHBACK CHARGE FAKE,,UNKNOWN CASHBACK CHARGE FAKE,false,{},0005,Example Card

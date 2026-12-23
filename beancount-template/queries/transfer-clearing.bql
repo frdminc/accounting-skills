@@ -1,0 +1,13 @@
+SELECT
+  date,
+  id,
+  payee,
+  narration,
+  account,
+  position,
+  entry_meta('plaid_id') AS plaid_id,
+  entry_meta('transfer_kind') AS transfer_kind,
+  tags,
+  lineno
+WHERE id IN (SELECT id WHERE account = 'Assets:Transfers:InTransit')
+ORDER BY date, id, account;

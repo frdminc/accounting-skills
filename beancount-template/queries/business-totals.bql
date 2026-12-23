@@ -1,0 +1,7 @@
+SELECT
+  account,
+  units(sum(position)) AS total
+WHERE account ~ "^Income:(AcmeConsulting|NorthsideClub):" OR
+      account ~ "^Expenses:(AcmeConsulting|NorthsideClub):"
+GROUP BY 1
+ORDER BY 1;

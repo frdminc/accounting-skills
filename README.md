@@ -1,10 +1,15 @@
 # accounting-skills
 
-Agent skills and primary-source research briefs for Massachusetts LLC formation and operations, Massachusetts and US Federal small-business accounting and taxes, and operating a Beancount plain-text ledger.
+Agent skills, primary-source research briefs, and a replicable multi-entity [Beancount](https://beancount.github.io/) starter ledger for Massachusetts LLC formation and operations, Massachusetts and US Federal small-business accounting and taxes, and operating a Beancount plain-text ledger.
 
-Each skill is a self-contained `SKILL.md` (YAML front matter with `name` and `description`, followed by Markdown instructions) that an AI agent can load when a matching task comes up. Each research brief records the sources behind the matching skill, checked on December 22, 2026.
+Each skill is a self-contained `SKILL.md` (YAML front matter with `name` and `description`, followed by Markdown instructions) that an AI agent can load when a matching task comes up. Each research brief records the sources behind the matching skill, checked on December 22, 2026. The starter ledger and replication guide show how the pieces fit together in a working setup.
 
 > **Disclaimer:** These materials are general information and operational guidance. They are **not legal, tax, or accounting advice**. Fees, thresholds, and rules change; re-check the linked official sources (IRS, Massachusetts Secretary of the Commonwealth, Mass.gov, Massachusetts DOR) before relying on any figure, and consult a licensed attorney or CPA for decisions about a specific situation.
+
+## Start here: replicate the accounting setup
+
+- **[beancount-template/](beancount-template/)**: a complete, working multi-entity Beancount v3 starter ledger. It has one account tree per business (`AcmeConsulting`, `NorthsideClub`) plus `Personal`, Schedule C line metadata on every business account, an `Assets:Transfers:InTransit` clearing account, a synthetic sample year, saved BQL queries, a CSV/Plaid importer with `plaid_id` dedupe and transfer matching, validation and Schedule C total scripts, categorization and transfer rules, an encrypted backup script template, and a pytest suite. Clone it, install `requirements.txt`, and run `bean-check`, `bean-query`, `fava` or `pytest` right away. All names, accounts, ids and amounts in it are synthetic.
+- **[docs/replication-guide.md](docs/replication-guide.md)**: step-by-step instructions to rebuild the whole AI-assisted plain-text accounting stack: installing Beancount 3, beanquery and Fava; copying the template; defining entities and Schedule C metadata; wiring bank feeds with `plaid_id` dedupe; the rules and review-backlog workflow; clearing accounts; reports; checks and close; nightly encrypted backups; and installing the three skills below.
 
 ## Contents
 
@@ -13,6 +18,11 @@ Each skill is a self-contained `SKILL.md` (YAML front matter with `name` and `de
 | Massachusetts LLC formation, maintenance, and moving a sole-proprietor DBA into an LLC | [skills/ma-llc-formation-ops/SKILL.md](skills/ma-llc-formation-ops/SKILL.md) | [research/ma-llc-formation-ops.md](research/ma-llc-formation-ops.md) |
 | Massachusetts & US Federal small-business bookkeeping and taxes (2026/2027) | [skills/ma-us-accounting-taxes/SKILL.md](skills/ma-us-accounting-taxes/SKILL.md) | [research/ma-us-accounting-and-oss.md](research/ma-us-accounting-and-oss.md) |
 | Beancount ledger operations, with patterns from Beancount, Fava, hledger, and other open-source accounting packages | [skills/beancount-operations/SKILL.md](skills/beancount-operations/SKILL.md) | [research/beancount-operations-and-oss-patterns.md](research/beancount-operations-and-oss-patterns.md) |
+
+| Setup | What it contains |
+|---|---|
+| Replicable starter ledger | [beancount-template/](beancount-template/) ([README](beancount-template/README.md)) |
+| Replication guide | [docs/replication-guide.md](docs/replication-guide.md) |
 
 ### Skills
 
@@ -30,8 +40,9 @@ Each skill is a self-contained `SKILL.md` (YAML front matter with `name` and `de
 
 1. Copy a skill folder (for example `skills/beancount-operations/`) into the skills directory your agent reads (many agents use a `skills/<name>/SKILL.md` layout), or point the agent at the file directly.
 2. The agent should load the skill when the task matches the skill's `description`, and consult the matching research brief for sources and detail.
-3. Adapt account names, entity names, and file layout to your own ledger or business; the skills describe generic conventions rather than any particular setup.
-4. Before acting on a fee, threshold, or deadline, have the agent re-verify it on the official source and state the date checked.
+3. To start a ledger, copy `beancount-template/` and follow `docs/replication-guide.md`.
+4. Adapt account names, entity names, and file layout to your own ledger or business; the skills describe generic conventions rather than any particular setup.
+5. Before acting on a fee, threshold, or deadline, have the agent re-verify it on the official source and state the date checked.
 
 ## License
 

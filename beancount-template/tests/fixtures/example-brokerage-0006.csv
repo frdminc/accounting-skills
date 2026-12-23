@@ -1,0 +1,4 @@
+id,portfolio_id,date,type,ticker_symbol,security_name,amount,direction,price,quantity,fees,currency
+fake-vg-cash-in, synthetic-portfolio-0006,2026-05-03,cash,VMFAK,Fake Settlement Fund,400.00,in,0,0,0,USD
+fake-vg-div, synthetic-portfolio-0006,2026-05-20,cash,FAKEDIV,Fake Dividend Fund,12.50,in,2.50,5,0,USD
+fake-vg-buy, synthetic-portfolio-0006,2026-05-21,buy,FAKETK,Fake Index Fund,-100.00,out,0,0,0,USD

@@ -1,0 +1,7 @@
+id,account_id,date,amount,direction,currency,name,merchant_name,description,pending,category,account_last4,institution
+fake-txn-001, ,2026-03-15,-25.00,out,USD,EXAMPLE COFFEE FAKE STORE,Example Coffee,EXAMPLE COFFEE FAKE STORE,false,{},0001,Example Bank
+fake-txn-002, ,2026-03-16,-12.50,out,USD,UNKNOWN FAKE MERCHANT,Mystery Shop,UNKNOWN FAKE MERCHANT,false,{},0001,Example Bank
+fake-txn-003, ,2026-03-17,-40.00,out,USD,PENDING FAKE CHARGE,Pending Merchant,PENDING FAKE CHARGE,true,{},0001,Example Bank
+fake-txn-004, ,2026-03-18,-18.00,out,USD,EXAMPLE STREAMING FAKE,Example Streaming,EXAMPLE STREAMING FAKE,false,{},0001,Example Bank
+fake-txn-2025, ,2025-12-31,-9.99,out,USD,YEAR-BOUNDARY FAKE,Fake Shop,YEAR-BOUNDARY FAKE,false,{},0001,Example Bank
+fake-txn-005, ,2026-03-19,300.00,in,USD,UNKNOWN FAKE DEPOSIT,,UNKNOWN FAKE DEPOSIT,false,{},0001,Example Bank

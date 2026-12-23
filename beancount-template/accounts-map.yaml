@@ -1,0 +1,91 @@
+# Map Finance/Plaid accounts to Beancount accounts (synthetic example).
+# Fill in plaid_account_id once a source account is known.
+# Matching order (first hit wins):
+#   1. plaid_account_id (CSV account_id / liability_id / portfolio_id / plaid_account_id)
+#   2. last4 + institution (case-insensitive; aliases and substrings allowed)
+#   3. unique last4
+#   4. filename_regex against the CSV basename
+#   5. match_hints against account_name / official_name / filename
+#   6. filename containing last4 (and optionally an institution token)
+#
+# sign:
+#   cashflow  (default)  CSV amount is + = money in, - = money out.
+#                        Posted as-is to the Beancount account. For liabilities,
+#                        a payment is positive (owe less), a charge negative.
+#   invert               Flip the CSV sign first. Use it for sources that report
+#                        card *payments* as negative, opposite of the others.
+#
+# The last4 values below (0001-0006) are placeholders, not real account masks.
+
+accounts:
+  - beancount: Assets:ExampleBank:Checking
+    last4: "0001"
+    institution: Example Bank
+    institution_aliases:
+      - ExampleBank
+      - "Example Bank, N.A."
+    type: depository
+    sign: cashflow
+    plaid_account_id: "synthetic-acct-checking-0001"
+    filename_regex: '(?i)example-bank-checking'
+
+  - beancount: Assets:ExampleBank:Savings
+    last4: "0002"
+    institution: Example Bank
+    institution_aliases:
+      - ExampleBank
+    type: depository
+    sign: cashflow
+    plaid_account_id: "synthetic-acct-savings-0002"
+    filename_regex: '(?i)example-bank-savings'
+
+  - beancount: Assets:ExampleBank:AcmeConsulting
+    last4: "0003"
+    institution: Example Bank
+    institution_aliases:
+      - ExampleBank
+    type: depository
+    sign: cashflow
+    plaid_account_id: "synthetic-acct-acme-0003"
+    filename_regex: '(?i)example-bank-acme'
+
+  - beancount: Assets:ExamplePay:Cash
+    last4: null
+    institution: ExamplePay
+    type: depository
+    sign: cashflow
+    plaid_account_id: "synthetic-acct-examplepay-cash"
+    # Exact basename so it does not also match card exports named examplepay-*.
+    filename_regex: '^examplepay\.csv$'
+    match_hints:
+      - "ExamplePay Cash"
+      - "ExamplePay Balance"
+
+  - beancount: Assets:ExampleBrokerage:RothIRA:Cash
+    last4: "0006"
+    institution: Example Brokerage
+    type: investment
+    sign: cashflow
+    plaid_account_id: "synthetic-acct-brokerage-0006"
+    filename_regex: '(?i)example-brokerage'
+    handler: vanguard_portfolio
+    cash_account: Assets:ExampleBrokerage:RothIRA:Cash
+    securities_account: Assets:ExampleBrokerage:RothIRA:Securities
+    dividend_account: Income:Personal:Dividends
+
+  - beancount: Liabilities:ExampleCard:Rewards-0001
+    last4: "0004"
+    institution: Example Card
+    type: credit
+    sign: cashflow
+    plaid_account_id: "synthetic-acct-rewards-0004"
+    filename_regex: '(?i)example-card-rewards'
+
+  - beancount: Liabilities:ExampleCard:Cashback-0002
+    last4: "0005"
+    institution: Example Card
+    type: credit
+    # This synthetic card reports payments as negative, like some processor exports.
+    sign: invert
+    plaid_account_id: "synthetic-acct-cashback-0005"
+    filename_regex: '(?i)example-card-cashback'

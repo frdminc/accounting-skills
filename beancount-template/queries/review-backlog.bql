@@ -1,0 +1,16 @@
+SELECT
+  date,
+  payee,
+  narration,
+  account,
+  position,
+  any_meta('review') AS review,
+  any_meta('transfer_review') AS transfer_review,
+  tags,
+  entry_meta('plaid_id') AS plaid_id,
+  filename,
+  lineno
+WHERE account ~ 'Uncategorized'
+   OR any_meta('review') IS NOT NULL
+   OR '#transfer-review' IN tags
+ORDER BY date, filename, lineno;

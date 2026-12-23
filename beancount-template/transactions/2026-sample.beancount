@@ -1,0 +1,141 @@
+; Synthetic sample transactions for 2026. Every payee, id and amount here is
+; made up for the template; none comes from a real account.
+;
+; scripts/import_plaid.py appends imported rows to transactions/<year>.beancount
+; (for example transactions/2026.beancount) and rewrites that file sorted by
+; date. Keep hand-written entries in this file if you do not want the importer
+; to reorder them.
+
+; Opening balances (synthetic).
+2026-01-01 * "Opening balances"
+  Assets:ExampleBank:Checking                 2000.00 USD
+  Assets:ExampleBank:Savings                  1000.00 USD
+  Assets:ExampleBank:AcmeConsulting            100.00 USD
+  Equity:OpeningBalances                     -3100.00 USD
+
+; Owner contribution from funds outside the tracked accounts.
+2026-01-02 * "Owner contribution" "CASH DEPOSIT BY OWNER"
+  Assets:ExampleBank:AcmeConsulting            250.00 USD
+  Equity:AcmeConsulting:OwnerContributions    -250.00 USD
+
+; Owner contribution: personal money moved into the business account.
+2026-01-05 * "Transfer" "OWNER CONTRIBUTION TO ACME CONSULTING"
+  plaid_id: "synthetic-0001"
+  plaid_id_match: "synthetic-0002"
+  transfer_pair: "checking-acme-business"
+  transfer_kind: "owner-contribution"
+  Assets:ExampleBank:Checking                 -500.00 USD
+  Assets:ExampleBank:AcmeConsulting            500.00 USD
+
+
+; Client invoice payment: business revenue (Schedule C line 1).
+2026-01-12 * "Example Client Co" "CLIENT PAYMENT INV-1001"
+  plaid_id: "synthetic-0003"
+  evidence: "synthetic invoice INV-1001"
+  Assets:ExampleBank:AcmeConsulting           1500.00 USD
+  Income:AcmeConsulting:Revenue              -1500.00 USD
+
+; SaaS subscription: business software (Schedule C line 27a).
+2026-01-15 * "Example Cloud Hosting" "CLOUD HOSTING MONTHLY"
+  plaid_id: "synthetic-0004"
+  Assets:ExampleBank:AcmeConsulting            -30.00 USD
+  Expenses:AcmeConsulting:Other:Software        30.00 USD
+
+; Northside Club membership dues and flyers.
+2026-01-20 * "Club Members" "MEMBERSHIP DUES JANUARY"
+  plaid_id: "synthetic-0005"
+  Assets:ExampleBank:Checking                  240.00 USD
+  Income:NorthsideClub:Revenue                -240.00 USD
+
+2026-01-22 * "Example Print Shop" "FLYERS"
+  plaid_id: "synthetic-0006"
+  review: "business-guess"
+  Assets:ExampleBank:Checking                  -45.00 USD
+  Expenses:NorthsideClub:Advertising            45.00 USD
+
+; Matched transfer between own accounts (one transaction, both source ids).
+2026-02-01 * "Transfer" "TO SAVINGS"
+  plaid_id: "synthetic-0007"
+  plaid_id_match: "synthetic-0008"
+  transfer_pair: "checking-savings"
+  Assets:ExampleBank:Checking                 -200.00 USD
+  Assets:ExampleBank:Savings                   200.00 USD
+
+; Split purchase: one card charge, part business supplies, part personal,
+; routed through Assets:Transfers:InTransit.
+2026-02-03 * "Example Office Supply" "OFFICE SUPPLY ORDER"
+  plaid_id: "synthetic-0009"
+  evidence: "synthetic receipt: 60.00 business supplies, 40.00 personal"
+  Liabilities:ExampleCard:Rewards-0001        -100.00 USD
+  Assets:Transfers:InTransit                   100.00 USD
+
+; The split itself, allocated through the clearing account (60.00 business,
+; 40.00 personal). Both transactions stay two-legged, which keeps the
+; duplicate-plaid-ids check (more than 2 postings per id) meaningful.
+2026-02-03 * "Example Office Supply" "SPLIT ALLOCATION"
+  Assets:Transfers:InTransit                  -100.00 USD
+  Expenses:AcmeConsulting:Supplies              60.00 USD
+  Expenses:Personal:Shopping                    40.00 USD
+
+; Card payment whose two sides posted on different days and were not matched
+; by the importer: each side is parked against the InTransit clearing account.
+; The two clearing legs cancel, so Assets:Transfers:InTransit nets to zero.
+2026-02-10 * "PAYMENT THANK YOU"
+  plaid_id: "synthetic-0010"
+  transfer_resolved: "rule"
+  transfer_kind: "card-payment-awaiting-bank-side"
+  Liabilities:ExampleCard:Rewards-0001         100.00 USD
+  Assets:Transfers:InTransit                  -100.00 USD
+
+2026-02-12 * "EXAMPLE CARD EPAY"
+  plaid_id: "synthetic-0011"
+  transfer_resolved: "rule"
+  transfer_kind: "card-payment-awaiting-card-side"
+  Assets:ExampleBank:Checking                 -100.00 USD
+  Assets:Transfers:InTransit                   100.00 USD
+
+; Pay-in-4 (buy now, pay later): the purchase creates the liability; each
+; installment repays the liability and is funded from the bank.
+2026-02-15 * "Example Gadget Store" "PAY IN 4 PURCHASE"
+  plaid_id: "synthetic-0012"
+  Liabilities:ExamplePay:PayIn4               -100.00 USD
+  Expenses:Personal:Shopping                   100.00 USD
+
+2026-02-15 * "ExamplePay" "PAY IN 4 / EXAMPLEPAY INST XFER"
+  plaid_id: "synthetic-0013"
+  transfer_kind: "payin4-installment"
+  Assets:ExamplePay:Cash                       -25.00 USD
+  Liabilities:ExamplePay:PayIn4                 25.00 USD
+
+2026-02-16 * "EXAMPLEPAY INST XFER"
+  plaid_id: "synthetic-0014"
+  transfer_kind: "payin4-funding"
+  Assets:ExampleBank:Checking                  -25.00 USD
+  Assets:ExamplePay:Cash                        25.00 USD
+
+; Personal spending.
+2026-02-20 * "Example Coffee" "COFFEE SHOP"
+  plaid_id: "synthetic-0015"
+  Assets:ExampleBank:Checking                   -6.50 USD
+  Expenses:Personal:Dining                       6.50 USD
+
+2026-02-25 * "Example Mobile Carrier" "PHONE BILL"
+  plaid_id: "synthetic-0016"
+  review: "personal-guess"
+  Liabilities:ExampleCard:Rewards-0001         -35.00 USD
+  Expenses:Personal:Utilities                   35.00 USD
+
+; Flagged (!) item needing review: an unexplained deposit. Flagged entries
+; stay flagged until the owner decides where they belong.
+2026-03-02 ! "MOBILE DEPOSIT" "Unexplained deposit; ask owner"
+  plaid_id: "synthetic-0017"
+  review: "evidence"
+  Assets:ExampleBank:Checking                   75.00 USD
+  Income:Uncategorized                         -75.00 USD
+
+; Transfer-looking row the matcher could not pair.
+2026-03-05 * "CHECK" "CHECK 101"
+  plaid_id: "synthetic-0018"
+  transfer_review: "unmatched"
+  Assets:ExampleBank:Checking                  -50.00 USD
+  Expenses:Uncategorized                        50.00 USD

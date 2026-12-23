@@ -1,0 +1,40 @@
+set dotenv-load := false
+root := justfile_directory()
+bin := root / ".venv/bin"
+python := bin / "python"
+
+# List targets
+default:
+    @just --list
+
+# Validate the ledger (bean-check)
+check:
+    {{bin}}/bean-check --no-cache {{root}}/main.beancount
+
+# Full validation: bean-check, duplicate ids, clearing balance, review backlog
+validate *args:
+    {{python}} {{root}}/scripts/validate.py {{args}}
+
+# Import Finance/Plaid CSVs from imports/plaid/ (pass extra flags after --)
+import *args:
+    {{python}} {{root}}/scripts/import_plaid.py {{args}}
+
+# Per-business income and Schedule C expense totals (YEAR=2026)
+totals year="2026":
+    {{python}} {{root}}/scripts/business_totals.py --year {{year}}
+
+# Run a saved query, e.g. just query review-backlog
+query name:
+    {{bin}}/bean-query {{root}}/main.beancount -f text < {{root}}/queries/{{name}}.bql
+
+# Serve the ledger in Fava
+fava *args:
+    {{bin}}/fava {{root}}/main.beancount {{args}}
+
+# Regenerate accounts.beancount from chart.yaml
+gen-accounts:
+    {{python}} {{root}}/scripts/gen-accounts.py
+
+# Run the test suite
+test:
+    {{bin}}/pytest -q {{root}}/tests
