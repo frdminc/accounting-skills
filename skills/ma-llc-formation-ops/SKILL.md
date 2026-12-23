@@ -1,6 +1,6 @@
 ---
 name: ma-llc-formation-ops
-description: Form, run and maintain a Massachusetts limited liability company (M.G.L. c. 156C) with the Massachusetts Secretary of the Commonwealth Corporations Division, the IRS, and the Massachusetts DOR. Use when someone wants to start a Massachusetts LLC, check an LLC name, choose a resident agent, file or understand a Certificate of Organization, get an EIN, write an operating agreement, handle a DBA/business certificate, file the annual report, reinstate a dissolved LLC, choose a tax classification (disregarded, partnership, S corp, C corp), register with MassTaxConnect, keep liability protection intact, amend, cancel or get good-standing certificates, or move a sole-proprietor DBA into a new LLC. Figures verified against official sources on 2026-12-22, with S corp breakeven, workers' compensation, homestead and liability items added and checked on 2026-12-23; re-check fees and rules on the official pages before relying on them.
+description: Form, run and maintain a Massachusetts limited liability company (M.G.L. c. 156C) with the Massachusetts Secretary of the Commonwealth Corporations Division, the IRS, and the Massachusetts DOR. Use when someone wants to start a Massachusetts LLC, check an LLC name, choose a resident agent, file or understand a Certificate of Organization (including delayed effective dates under § 12(b)), get an EIN, draft or review a single-member Operating Agreement, handle a DBA/business certificate, file the annual report, reinstate a dissolved LLC, choose a tax classification (disregarded, partnership, S corp, C corp), register with MassTaxConnect, keep liability protection intact, amend, cancel or get good-standing certificates, or move a sole-proprietor DBA into a new LLC. Verified against official sources through 2026-12-23; re-check fees and rules on the official pages before relying on them.
 ---
 
 # Massachusetts LLC: formation and operations
@@ -25,7 +25,22 @@ General procedural guidance, not legal or tax advice. Say this once at the start
 - Mass.gov, business certificates (DBA): https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts
 - Mass.gov, LLC tax requirements: https://www.mass.gov/info-details/ma-tax-requirements-and-registration-for-limited-liability-companies
 - IRS EIN: https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number
+- IRS single-member LLCs: https://www.irs.gov/businesses/small-businesses-self-employed/single-member-limited-liability-companies
 - FinCEN BOI: https://www.fincen.gov/boi
+- M.G.L. c. 156C chapter index: https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter156C
+- c. 156C, § 8 (indemnification; exculpation): https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter156C/Section8
+- c. 156C, § 12 (certificate; delayed effective date): https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter156C/Section12
+- c. 156C, § 35 (distributions violating the operating agreement): https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter156C/Section35
+- c. 156C, § 38 (interest is personal property): https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter156C/Section38
+- c. 156C, § 40 (charging orders): https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter156C/Section40
+- c. 156C, § 42 (death or incompetence of member): https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter156C/Section42
+- c. 156C, § 43 (dissolution): https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter156C/Section43
+- c. 156C, § 63 (duties): https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter156C/Section63
+- c. 156C, § 67 (certification of authority): https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter156C/Section67
+- 950 CMR 112.00 (LLC regulations): https://www.sec.state.ma.us/divisions/corporations/pdf-html/950_cmr_112_limited_liability_companies.htm
+- 950 CMR 113.10 (corporation effective dates; 90-day delayed limit): https://www.law.cornell.edu/regulations/massachusetts/950-CMR-113-10
+- 830 CMR 63.30.3 (entity classification): https://www.mass.gov/regulations/830-CMR-63303-entity-classification-under-st-2008-c-173
+- c. 190B, § 6-101 (nonprobate transfers): https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/Section6-101
 
 ## I. Forming the LLC
 
@@ -55,14 +70,49 @@ Required contents, in order:
 
 The person forming the LLC signs. The LLC exists when the certificate is filed, or on a later date stated in it.
 
+- **Delayed effective date (c. 156C, § 12(b)):** "A limited liability company is formed at the time of the filing of the initial certificate of organization in the office of the state secretary or at any later date specified in the certificate of organization if, in either case, there has been substantial compliance with the requirements of this section." The Corporations Division's LLC page says the same ("or at any later time specified").
+- **Regulation:** 950 CMR 112.10 (Limited Liability Companies) says documents "are effective on the date approved by the Division, unless M.G.L. c. 109 authorizes and the document specifies a later effective date, which shall be a date certain." (The reference to c. 109, the limited partnership statute, appears to be a carry-over.)
+- **The 90-day cap is a corporation rule.** The "not later than the 90th day after the date it was received for filing" limit is in 950 CMR 113.10(3), which governs business corporations. Neither c. 156C, § 12(b) nor 950 CMR 112.10 states a numeric limit for LLCs. To be safe, keep any delayed LLC date within 90 days of filing, and confirm with the Corporations Division for longer delays.
+- **Practical effects:** the LLC does not exist before the delayed date. Plan the EIN application, bank account opening, contracts, and signing of the operating agreement for on or after the effective date. The annual report is due on or before the anniversary of the filing/organization date shown by the Division; confirm which date the Division uses when a delayed effective date was chosen.
+
 Processing time: the Division does not publish a standard turnaround for LLC filings. Do not promise one; check status with the Division.
 
 ### 4. Operating agreement
-- Massachusetts defines an operating agreement as any written or oral agreement of the members (c. 156C, §2), so a written one is not strictly required. Still, sign a written one, including for a single-member LLC: it documents separateness, sets management and distribution rules, and banks commonly ask for it.
-- Keep it, with the records listed in c. 156C, §9, at the Massachusetts office: member/manager list, certificate and amendments, three years of tax returns, written operating agreements, three years of financial statements.
+- Massachusetts defines an operating agreement as "any written or oral agreement of the members as to the affairs of a limited liability company and the conduct of its business" (c. 156C, § 2(9)), and an LLC may have "1 or more members" (§ 2(5)). A written agreement is not strictly required, but sign one anyway, including for a single-member LLC: several statutory defaults and the § 9 records list refer specifically to a **written** operating agreement; it documents separateness; and banks commonly ask for it.
+- Keep it, with the records listed in c. 156C, § 9, at the Massachusetts office: member/manager list, certificate and amendments, three years of tax returns, written operating agreements, three years of financial statements.
+- **Put the § 9(a)(5) items inside the written agreement** so no separate writing is needed: (i) cash amount and description and agreed value of other property or services contributed by each member and agreed to be contributed; (ii) timing or events for any agreed additional contributions; (iii) distribution rights; (iv) dissolution events. An exhibit listing the member and initial contribution with agreed values is the usual way.
+
+#### Single-member operating agreement: clause checklist
+1. Name, formation under c. 156C, and effective date matching the Certificate (including any delayed effective date under § 12(b)).
+2. Massachusetts office where § 9 records are kept, and resident agent (§ 5).
+3. Purpose matching the Certificate's general character of business, plus any lawful activity.
+4. Term (perpetual unless a dissolution date is set) and a list of dissolution events (§ 43).
+5. Sole member with 100% interest; the interest is personal property and the member has no interest in specific LLC property (§ 38); new members only by written consent and amendment (§ 20).
+6. Member-managed status (§ 24) and the person authorized to sign Corporations Division filings (§ 12(a)(6)); make clear that this "authorized signatory" is not a manager.
+7. Initial contribution with description and agreed value; no obligation to contribute more (§ 27, § 9(a)(5)); member loans recorded separately (§ 7).
+8. Distribution rights (§ 31) **plus a contractual solvency limit**. c. 156C has no general statutory solvency test for ordinary distributions; § 35 makes a member or manager personally liable to the LLC for a distribution "in violation of the operating agreement," so the limit must be written into the agreement. Also note the fraudulent transfer rules in c. 109A.
+9. Separate bank accounts in the LLC's legal name, no commingling, reimbursement of member-paid expenses, signature block in the LLC's name with title, books and accounting method, and the § 9 records list.
+10. Tax classification statement: a single-member LLC is disregarded by default federally and in Massachusetts (830 CMR 63.30.3; Mass. DOR LLC tax page).
+11. Limited liability restated from § 22, noting it does not cover the member's own wrongful acts or personal guarantees.
+12. Indemnification and advancement within § 8(a) (none where adjudicated not to have acted in good faith in the reasonable belief the action was in the LLC's best interest); optional limitation of liability for breach of duty under **§ 8(b)**; duties may be expanded or restricted by the agreement (§ 63(b)).
+13. Intellectual property: a signed schedule of IP contributed or assigned to the LLC (a copyright transfer must be in a signed writing, 17 U.S.C. § 204(a)); statement that unlisted pre-existing IP stays personal; treatment of IP created for the LLC after formation; authority to license LLC software (including Free Software / open-source licenses) and to sign contributor agreements.
+14. Death and incapacity: continuity, interim authority, and coordination with the owner's will, trust, or durable power of attorney (§ 42, § 43; c. 190B).
+15. Winding up and cancellation (§§ 45, 46, 14).
+16. Amendments in writing, Massachusetts governing law, severability, counterparts and electronic signatures.
+17. Optional exhibits: member and contribution schedule (with IP schedule); banking/authority (incumbency) certificate, which a person named on the certificate as manager or filing-authorized person may give and which binds the LLC in favor of good-faith reliance (§ 67).
+
+#### Single-member operating agreement: pitfalls
+- **Generic templates carry other states' rules.** Watch for "Articles of Organization," partnership capital-account and Treasury Regulation 1.704-1 language (not relevant to a disregarded single-member LLC), Delaware-style distribution limits, and continuance clauses requiring a vote of remaining members after a death.
+- **Death does not dissolve a modern Massachusetts LLC by default.** Under § 43(4), death, insanity, resignation, bankruptcy or similar events of a member dissolve only LLCs **formed before January 1, 1997**, unless a written operating agreement provides otherwise. For LLCs formed later, the LLC continues unless its own agreement says otherwise. Do not add death as a dissolution event by accident.
+- **Who acts vs. who owns after death.** § 42 lets the executor, administrator, guardian, conservator or other legal representative exercise the member's rights unless the agreement provides otherwise. Ownership of the interest (personal property, § 38) passes through the estate under the will or intestacy (c. 190B, § 3-101) unless a valid nonprobate transfer applies. c. 190B, § 6-101 recognizes nonprobate transfer-on-death provisions in an "agreement" or "any other written instrument effective as a contract," but no Massachusetts authority confirming that a transfer-on-death clause in a single-member operating agreement avoids probate was found. Treat a successor named in the agreement as a continuity and reference measure, and recommend coordinating with a will or revocable trust (a trust must actually receive an assignment of the interest, and the agreement must recognize the trustee's management rights).
+- **Incapacity gaps.** A durable power of attorney covering business interests, and a named emergency contact limited to safeguarding records, credentials and accounts, can reduce disruption. Banks apply their own requirements.
+- **An operating agreement does not by itself protect the liability shield.** Massachusetts piercing follows *My Bread Baking Co. v. Cumberland Farms, Inc.*, 353 Mass. 614 (1968), and the twelve factors applied in *Evans v. Multicon Constr. Corp.*, 30 Mass. App. Ct. 728 (1991). Pervasive control alone is not enough; there must be dubious manipulation or improper purpose (*Scott v. NG US 1, Inc.*, 450 Mass. 760 (2008)). Practice must match the agreement: separate accounts, LLC-name contracts, recorded contributions and draws, adequate funding, current annual reports.
+- **Charging orders.** § 40 lets a court charge a member's interest for the member's judgment debt, and the creditor then has "only the rights of an assignee." It does **not** say the charging order is the exclusive remedy and does not address foreclosure. Protection for single-member LLCs is unsettled in Massachusetts; do not promise asset protection from charging-order rules.
+- **Signing date.** Because a member is admitted no earlier than formation (§ 20(a)), date and sign the agreement on or after the effective date, especially when the Certificate uses a delayed effective date.
+- **EIN on tax forms.** A disregarded single-member LLC generally uses the owner's name and taxpayer identification number on income-tax information returns and Forms W-9, but may obtain an EIN for banking (IRS single-member LLC page). Banks may require the LLC's EIN.
 
 ### 5. Federal EIN
-- Free from the IRS online application; issued immediately if approved. Apply only **after** the state filing is approved. Limit: one EIN per responsible party per day. Save the confirmation letter.
+- Free from the IRS online application; issued immediately if approved. Apply only **after** the state filing is approved (and on/after any delayed effective date). Limit: one EIN per responsible party per day. Save the confirmation letter.
 - A disregarded single-member LLC without employees and without excise tax may use the owner's SSN/EIN for income-tax reporting, but it needs its own EIN for employees or excise taxes and may get one for banking.
 
 ### 6. Beneficial ownership (FinCEN BOI)
