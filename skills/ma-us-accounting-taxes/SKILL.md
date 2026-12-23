@@ -63,6 +63,8 @@ Run at the end of each month (or before any tax review):
   - **Jul 1 – Dec 31, 2026:** **76.0¢/mile** (business).
   - Require a contemporaneous mileage log (date, destination, purpose, miles).
 - **Home Office Deduction:** Must be regular and exclusive business use. Choose **Simplified** (**$5/sq ft**, max 300 sq ft = **$1,500/yr**, no depreciation recapture) OR **Actual** (**Form 8829**).
+- **Daycare / Home-Based Child Care Time-Space % (IRC § 280A(c)(4); IRS Pub. 587):** Regular daycare use qualifies even without exclusive use, if the provider is licensed, has applied for, or is exempt from state licensing. A sole proprietor filing Schedule C deducts on **Form 8829**: business area % x time % (daycare hours / total hours in the year, e.g. 8,760) = indirect-expense %; direct expenses of the daycare space use the time % only. Keep an hours log (care hours plus prep/cleanup time).
+  - **S-Corp owners:** an owner-employee cannot use Form 8829. Recover home-use costs through a written **Accountable Plan** reimbursement instead. Renting the home to the S-Corp gives the owner no deduction for that rental (IRC § 280A(c)(6)), and unreimbursed employee expenses are not deductible (IRC § 67(h)).
 - **2026 Self-Employed Retirement Caps:**
   - **SEP-IRA:** Up to 25% of compensation (~20% of net SE earnings), max **$72,000** (max comp $360,000).
   - **Solo 401(k):** **$24,500** employee deferral; **$72,000** combined limit under 50 (+$8,000 catch-up age 50+; +$11,250 age 60–63).
@@ -91,6 +93,7 @@ Run at the end of each month (or before any tax review):
   - **1099-NEC and 1099-K due Jan 31.**
   - **MA 1099-K threshold remains $600** (much lower than the federal $20k/200-txn threshold).
 - **MA PFML:** Self-employed individuals are exempt by default, or may voluntarily opt in at **0.88%** (2026 & 2027; capped at $184,500 SS wage base; 3-year commitment). Employers with W-2 staff remit **0.46%** (<25 covered workers, employee share only) or **0.88%** (>=25).
+- **MA S-Corp Owner-Employee Payroll Taxes:** Besides the **$456** MA Form 355S minimum corporate excise, an S-Corp paying W-2 wages to an owner-employee triggers **MA DUA** unemployment contributions (**2.42%** 2026 new-employer rate on the first **$15,000** of wages = **$363**), **FUTA** (**$42** per employee), and **MA PFML** (**0.46%** for employers with fewer than 25 covered individuals), plus payroll administration and Form 1120-S/355S prep. W-2 wages paid to the owner are not qualified business income for the federal **20%** QBI deduction (IRC § 199A(c)(4)). Model these before recommending an S-Corp election.
 - **Local MA Filings:** Register/renew **Business Certificate (DBA)** with the city/town clerk (M.G.L. c. 110, § 5; typically 4 years) and check local **Personal Property Tax** (**Form of List**, due **March 1** to local assessors) for business equipment/furniture.
 
 ---

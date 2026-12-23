@@ -1,6 +1,6 @@
 ---
 name: ma-llc-formation-ops
-description: Form, run and maintain a Massachusetts limited liability company (M.G.L. c. 156C) with the Massachusetts Secretary of the Commonwealth Corporations Division, the IRS, and the Massachusetts DOR. Use when someone wants to start a Massachusetts LLC, check an LLC name, choose a resident agent, file or understand a Certificate of Organization, get an EIN, write an operating agreement, handle a DBA/business certificate, file the annual report, reinstate a dissolved LLC, choose a tax classification (disregarded, partnership, S corp, C corp), register with MassTaxConnect, keep liability protection intact, amend, cancel or get good-standing certificates, or move a sole-proprietor DBA into a new LLC. Figures verified against official sources on 2026-12-22; re-check fees and rules on the official pages before relying on them.
+description: Form, run and maintain a Massachusetts limited liability company (M.G.L. c. 156C) with the Massachusetts Secretary of the Commonwealth Corporations Division, the IRS, and the Massachusetts DOR. Use when someone wants to start a Massachusetts LLC, check an LLC name, choose a resident agent, file or understand a Certificate of Organization, get an EIN, write an operating agreement, handle a DBA/business certificate, file the annual report, reinstate a dissolved LLC, choose a tax classification (disregarded, partnership, S corp, C corp), register with MassTaxConnect, keep liability protection intact, amend, cancel or get good-standing certificates, or move a sole-proprietor DBA into a new LLC. Figures verified against official sources on 2026-12-22, with S corp breakeven, workers' compensation, homestead and liability items added and checked on 2026-12-23; re-check fees and rules on the official pages before relying on them.
 ---
 
 # Massachusetts LLC: formation and operations
@@ -73,7 +73,7 @@ Processing time: the Division does not publish a standard turnaround for LLC fil
 - **Business bank account** in the LLC's exact legal name, using the certificate, EIN letter and operating agreement.
 - **DBA / business certificate:** required if the LLC does business under any name other than its legal name. File with the clerk of the city or town where the business is located; local process and fees vary. Valid four years, then renew (M.G.L. c. 110, §5).
 - **MassTaxConnect:** register for any Massachusetts taxes the LLC must collect or pay (sales/use tax, withholding if it has employees).
-- **Insurance:** workers' compensation is required for all Massachusetts employers, even with one employee. Consider general liability and professional liability (E&O).
+- **Insurance:** workers' compensation is required for all Massachusetts employers with employees, even one employee (see the workers' compensation note under liability protection). Consider general liability and professional liability (E&O).
 
 ## II. Running and maintaining the LLC
 
@@ -99,6 +99,19 @@ Massachusetts follows the federal classification.
 - **Estimated taxes:** Massachusetts individuals pay quarterly estimates if they expect more than $400 of tax on income without withholding.
 - **PFML:** optional for self-employed individuals; an owner paid on a W-2 counts as an employee.
 
+### Default LLC vs. S corp: Massachusetts breakeven
+- **A default single-member Massachusetts LLC saves $0 in income or self-employment tax.** It is disregarded, so the owner is taxed like a sole proprietor (Schedule C plus self-employment tax). It still costs **$500-$520** to form and **$500-$520 every year** for the Annual Report. Its value is liability separation and business formality, not tax savings.
+- **Before electing S corp status in Massachusetts, model all Massachusetts fixed and payroll costs**, not just the federal self-employment-tax savings:
+  - Annual Report: **$500** mail/hand delivery or **$520** fax/online, every year.
+  - Massachusetts Form 355S minimum corporate excise: **$456** (not prorated).
+  - Massachusetts DUA unemployment insurance on the owner-employee's W-2 wages: **2.42%** 2026 new-employer rate on the first **$15,000** of wages = **$363** per year (M.G.L. c. 151A, section 14).
+  - Federal unemployment tax (FUTA): **$42** per employee (0.6% of the first $7,000), unless a credit reduction applies.
+  - Massachusetts PFML: **0.46%** of eligible W-2 wages for employers with fewer than 25 covered individuals.
+  - Payroll service fees and Form 1120-S / Form 355S preparation fees.
+  - Lost federal 20% QBI deduction on the W-2 salary: reasonable compensation paid to the owner is not qualified business income (IRC section 199A(c)(4)).
+  - IRS reasonable-compensation rules: when receipts come mainly from the owner's own personal services, most of the profit is compensation, which shrinks the distributions that avoid employment tax.
+- Compare the total of these costs with the employment-tax savings on distributions. Have a CPA model the actual numbers; do not assume an S corp saves money.
+
 ### Liability protection hygiene
 - Keep business and personal money fully separate: dedicated business bank account and card; record any owner money in or out as contributions or draws.
 - Sign contracts in the LLC's name with a title, e.g. "[Name], Member/Manager, [LLC legal name]".
@@ -106,6 +119,12 @@ Massachusetts follows the federal classification.
 - Keep the annual report, resident agent and amendments current.
 - Carry appropriate insurance.
 - The statutory shield is c. 156C, §22; commingling and ignoring formalities are common ways it gets challenged.
+
+### Personal torts, licensed home businesses, and homestead
+- **An LLC does not shield the owner-operator's own negligence.** Under M.G.L. c. 156C, §22, the LLC's debts, obligations and liabilities (contract, tort or otherwise) belong to the LLC, but a member remains personally liable for their own wrongful acts. The practical protection is against business contract debts and vicarious liability for employees or assistants.
+- **Regulated home-based businesses:** for licensed activities (for example, Massachusetts EEC family child care under 606 CMR 7.00), confirm with the licensing agency before moving into an LLC, because licenses are often tied to the individual and the residence.
+- **Workers' compensation (Massachusetts):** LLC members, LLP partners and sole proprietors are not required to carry workers' compensation coverage for themselves, but employees who are not members must be covered. Corporate officers who own at least 25% of a corporation may request an exemption by filing DIA Form 153 (M.G.L. c. 152, §1(4)).
+- **Homestead plus insurance:** pair business liability insurance with a recorded Massachusetts Declaration of Homestead. Under M.G.L. c. 188, §1, the automatic homestead exemption is **$125,000** and a recorded declaration creates a **$1,000,000** declared homestead exemption. A homestead does not protect against mortgages on the home or federal, state or local tax liens (c. 188, §3(b)).
 
 ### Changes and lifecycle
 | Filing | Fee (verified 2026-12-22) | Notes |
