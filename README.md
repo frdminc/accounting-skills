@@ -1,6 +1,6 @@
 # accounting-skills
 
-Agent skills, primary-source research briefs, and a replicable multi-entity [Beancount](https://beancount.github.io/) starter ledger for Massachusetts LLC formation and operations, Massachusetts and US Federal small-business accounting and taxes, and operating a Beancount plain-text ledger.
+Agent skills, primary-source research briefs, and a replicable multi-entity [Beancount](https://beancount.github.io/) starter ledger for Massachusetts LLC formation and operations, Massachusetts and US Federal small-business accounting and taxes, and operating a Beancount plain-text ledger, plus preparing and improving the odds of small-business and startup loans.
 
 Each skill is a self-contained `SKILL.md` (YAML front matter with `name` and `description`, followed by Markdown instructions) that an AI agent can load when a matching task comes up. Each research brief records the sources behind the matching skill, checked on December 22, 2026. The starter ledger and replication guide show how the pieces fit together in a working setup.
 
@@ -9,7 +9,7 @@ Each skill is a self-contained `SKILL.md` (YAML front matter with `name` and `de
 ## Start here: replicate the accounting setup
 
 - **[beancount-template/](beancount-template/)**: a complete, working multi-entity Beancount v3 starter ledger. It has one account tree per business (`AcmeConsulting`, `NorthsideClub`) plus `Personal`, Schedule C line metadata on every business account, an `Assets:Transfers:InTransit` clearing account, a synthetic sample year, saved BQL queries, a CSV/Plaid importer with `plaid_id` dedupe and transfer matching, validation and Schedule C total scripts, categorization and transfer rules, an encrypted backup script template, and a pytest suite. Clone it, install `requirements.txt`, and run `bean-check`, `bean-query`, `fava` or `pytest` right away. All names, accounts, ids and amounts in it are synthetic.
-- **[docs/replication-guide.md](docs/replication-guide.md)**: step-by-step instructions to rebuild the whole AI-assisted plain-text accounting stack: installing Beancount 3, beanquery and Fava; copying the template; defining entities and Schedule C metadata; wiring bank feeds with `plaid_id` dedupe; the rules and review-backlog workflow; clearing accounts; reports; checks and close; nightly encrypted backups; and installing the three skills below.
+- **[docs/replication-guide.md](docs/replication-guide.md)**: step-by-step instructions to rebuild the whole AI-assisted plain-text accounting stack: installing Beancount 3, beanquery and Fava; copying the template; defining entities and Schedule C metadata; wiring bank feeds with `plaid_id` dedupe; the rules and review-backlog workflow; clearing accounts; reports; checks and close; nightly encrypted backups; and installing the skills below.
 
 ## Contents
 
@@ -18,6 +18,7 @@ Each skill is a self-contained `SKILL.md` (YAML front matter with `name` and `de
 | Massachusetts LLC formation, maintenance, and moving a sole-proprietor DBA into an LLC | [skills/ma-llc-formation-ops/SKILL.md](skills/ma-llc-formation-ops/SKILL.md) | [research/ma-llc-formation-ops.md](research/ma-llc-formation-ops.md) |
 | Massachusetts & US Federal small-business bookkeeping and taxes (2026/2027) | [skills/ma-us-accounting-taxes/SKILL.md](skills/ma-us-accounting-taxes/SKILL.md) | [research/ma-us-accounting-and-oss.md](research/ma-us-accounting-and-oss.md) |
 | Beancount ledger operations, with patterns from Beancount, Fava, hledger, and other open-source accounting packages | [skills/beancount-operations/SKILL.md](skills/beancount-operations/SKILL.md) | [research/beancount-operations-and-oss-patterns.md](research/beancount-operations-and-oss-patterns.md) |
+| Small-business and startup loans: lender fit, underwriting, documenting owner investment and execution, application package, and Massachusetts lenders | [skills/small-business-loan/SKILL.md](skills/small-business-loan/SKILL.md) | Sources are listed in the skill itself (section 13) |
 
 | Setup | What it contains |
 |---|---|
@@ -29,6 +30,7 @@ Each skill is a self-contained `SKILL.md` (YAML front matter with `name` and `de
 - **ma-llc-formation-ops**: forming a Massachusetts LLC (name check, resident agent, Certificate of Organization, EIN, operating agreement, FinCEN BOI status), annual reports, tax classification, liability hygiene, lifecycle filings, and a sole-proprietor-DBA-to-LLC cutover checklist.
 - **ma-us-accounting-taxes**: bookkeeping and chart-of-accounts hygiene, monthly close, federal and Massachusetts tax checklists for sole proprietors, DBAs, and LLCs (1099s, estimated taxes, SE tax, QBI, sales/use tax on software, PFML), and quarterly and year-end CPA packets.
 - **beancount-operations**: guardrails for editing a ledger, multi-entity account structure and Schedule C metadata, a safe import, dedupe, categorize, reconcile, and commit loop, tested BQL recipes, monthly and year-end close with period locks, and common `bean-check` errors.
+- **small-business-loan**: product fit and eligibility for SBA Microloans, 7(a)/7(a) Small/SBA Express, CA SBLCs, CDFIs, credit unions, Kiva 0% loans, and lines of credit; what underwriters look at; lender sequencing; documenting founder skin-in-the-game (including as a percentage of income) and execution velocity; the application package; tiered requests; offer comparison; rejection red flags; and Massachusetts-specific lenders and free advising.
 
 ### Research briefs
 
