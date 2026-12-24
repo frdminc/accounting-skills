@@ -1,8 +1,7 @@
 ---
-name: small-business-loan
-description: Use when preparing, researching, comparing, or improving the odds of a small-business or startup loan (SBA Microloans, SBA 7(a)/7(a) Small/SBA Express, CA SBLC loans, CDFI and nonprofit microlenders, credit-union or community-bank business loans, Kiva 0% loans, business lines of credit), especially for a new, pre-revenue, or early-stage business. Covers lender fit, eligibility and underwriting, documenting founder skin-in-the-game (including as a % of personal income) and execution velocity, the application package, sequencing, tiered requests, term comparison, red flags, and Massachusetts-specific lenders and free advising.
+name: "small-business-loan"
+description: "Use when preparing, researching, comparing, or improving the odds of a small-business or startup loan (SBA Microloans, SBA 7(a)/7(a) Small/SBA Express, CA SBLC loans, CDFI and nonprofit microlenders, credit-union or community-bank business loans, Kiva 0% loans, business lines of credit), especially for a new, pre-revenue, or early-stage business. Covers lender fit, eligibility and underwriting, documenting founder skin-in-the-game (including as a % of personal income) and execution velocity, the application package, sequencing, tiered requests, term comparison, red flags, and Massachusetts-specific lenders and free advising."
 ---
-
 # Small-business and startup loans: research, readiness, and application playbook
 
 Generic playbook for any small business or startup seeking debt. It is research and preparation guidance, not legal, tax, or financial advice. Program rules, fees, and lender criteria change; re-check every figure against the primary source (linked below) on the day it is used, and write down the date checked.
@@ -62,21 +61,26 @@ Practical underwriting points for the owner-level documents (SBA Form 413, Perso
 1. **Future inheritance and assets the applicant does not own:** do not include letters about a future inheritance, or property owned by family members that is not titled in the applicant's name. Form 413 and collateral underwriting count only assets the applicant legally owns and holds title to **today**. Mentioning a future inheritance adds no credit strength and can backfire (it can look like padding or raise questions about the accuracy of the statement).
 2. **Low or $0 housing cost in a multigenerational household:** a legitimately low or $0 monthly housing cost, described professionally as living in a **multigenerational household**, helps global cash flow on Form 413 because it lowers the applicant's personal monthly living and debt-service obligations. Report it accurately and consistently with bank statements.
 3. **Framing a prior closed business:** never tell a lender that the owner "wishes they had taken out loans" for a prior closed business; it can trigger a creditor-loss reflex and worries about runway. Instead:
-   - Describe the operational lessons constructively: hiring specialists for vital work, pricing to cover returns and repairs, and pragmatic execution.
+   - Describe the operational lessons constructively: hiring specialists for vital work, pricing to cover returns and repairs, avoiding single-vendor dependence or informal supplier assurances, and pragmatic execution.
+   - If a prior venture wound down due to an external business or supply-chain shift (such as a key hardware supplier pivoting away from the product's core requirement), frame it concisely around that concrete business risk rather than volunteering unrelated personal, political, legal, or health history (answer briefly and factually only if a lender asks directly).
    - If true, highlight that the prior business took **zero loans and zero credit cards**, paid for everything upfront without trade credit, and closed with **zero defaulted loans or unpaid creditors**.
    - Omit uncollected receivables that were owed to the closed business.
 4. **Documenting new outside W-2 income:** **3 full months of W-2 pay stubs** is the underwriting sweet spot, matching the standard 3-month bank-statement window lenders request. **2 months** is the practical minimum, ideally with a brief employment verification letter. Provide matching bank statements showing the deposits.
 5. **Personal credit cards:** disclose personal credit card balances strictly on the Personal Financial Statement (Form 413), not in the business narrative. Before the credit pull, reduce utilization on any single card (especially above 50%) and overall utilization (below 30%) where feasible.
 6. **Framing the request:** present the loan as fixed-term business financing for itemized equipment and working capital, not as a substitute for personal credit cards or as "more time to become profitable."
 7. **SBA equity injection (SOP 50 10 8.1):** equity injection must be verifiable cash or assets. Borrowed funds count toward the injection only if repayment is demonstrated from a source outside the business (for example, outside W-2 income), not from the business's own cash flow. Keep evidence (statements, deposit records, repayment source) as described in section 3.
+8. **Product demos, walkthrough videos, and keeping focus on the core revenue engine:**
+   - Keep the loan meeting and pitch centered on the **primary recurring-revenue or highest-margin business line** that will repay the loan; do not dilute the story by demoing low-margin side projects or early R&D prototypes unrelated to near-term repayment.
+   - For **physical/hardware businesses**, bringing a working physical prototype to an in-person meeting can build credibility when it directly supports the revenue plan.
+   - For **software, developer tools, VPS, or SaaS businesses**, a crisp **60–90 second documentary-style product walkthrough video** (showing the live product, workflow, and customer value) beats a risky live demo and—critically—travels into the credit committee file so decision-makers who were not in the room can see it.
 
 ## 4. Choosing and sequencing lenders
 
 1. **Start with free advisors:** the local Small Business Development Center (SBDC) and SCORE offer free or low-cost help with business plans, projections, and lender readiness. SBDCs may require a short online training before advising pre-launch businesses.
 2. **Prefer human-underwritten lenders for startups:** CDFI/SBA microlenders and credit unions can consider the story, counteroffer a smaller amount, and coach. Automated online lenders tend to decline by formula.
 3. **Use SBA Lender Match** ([sba.gov/loans/lender-match](https://www.sba.gov/loans/lender-match/)) to find interested SBA lenders; it is not an application.
-4. **Talk before applying:** ask each lender about startup eligibility, minimum credit score, typical loan size, collateral and guarantee requirements, whether prequalification is a soft pull, timeline, and required documents. Ask them to avoid a hard pull until the file is ready.
-5. **Avoid stacking:** many applications in a short window create multiple hard inquiries and signal distress. Sequence: advisors → 1–3 best-fit lenders → broaden only if needed.
+4. **Run discovery and soft pre-screening in parallel:** talk with 2–4 well-matched lenders at the same time before formally applying. Ask each about startup eligibility, minimum credit score, typical loan size, collateral and guarantee requirements, whether prequalification is a soft pull, timeline, and required documents. Ask them to hold off on a hard pull until the file is ready.
+5. **Submit formal applications (hard pulls) in series:** once pre-screening identifies the best fit, apply formally **one lender at a time** (or at most the top two if deliberately coordinated). Commercial and SBA business loan inquiries do **not** get the 14–45 day FICO rate-shopping deduplication window that mortgages and auto loans receive, so submitting many formal applications at once stacks hard inquiries and signals distress.
 6. **Time it with the entity:** if a new LLC is forming, apply in the entity's name after formation, EIN, and a business bank account exist, unless the lender explicitly lends to pre-formation sole proprietors.
 
 ## 5. Documenting founder skin-in-the-game (pre-formation investment)
@@ -120,7 +124,7 @@ Prepare one organized folder (PDF bundle) with:
 - **Entity documents:** formation certificate, operating agreement, EIN letter, business licenses/DBA certificates, good-standing certificate if available.
 - **Ownership:** ownership breakdown, citizenship/residency documentation if an SBA program.
 - **Business plan:** SBA's outline covers company description, market, organization, products/services, marketing and sales, funding request, and financial projections ([SBA guide](https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan)). Keep it concise.
-- **Use-of-funds table:** line items with vendor quotes, amounts, and timing. Include tiers (see §8).
+- **Specific, quote-backed Use-of-Funds table** (see §7A) with tiers (see §8).
 - **Financial projections:** monthly for year 1, then annual for years 2–3 (SBA suggests up to five years), with assumptions listed, base and downside cases, and projected debt-service coverage.
 - **Financial statements:** opening balance sheet (with owner contributions), current balance sheet, P&L, cash-flow statement from clean double-entry books; bank statements for business accounts.
 - **Owner investment schedule** (§5) and **execution/traction summary** (§6).
@@ -129,6 +133,15 @@ Prepare one organized folder (PDF bundle) with:
 - **Debt schedule:** existing business and personal debts, payments, rates, maturities.
 - **Resumes** showing relevant experience.
 - **Narrative / cover letter:** who, what, why now, how much, what it buys, how it is repaid, and why this lender.
+
+## 7A. Specific, quote-backed Use of Funds
+
+SBA microlenders, CDFIs, and community banks almost always require a **specific, itemized Use of Funds** rather than vague round buckets (such as "$10,000 general working capital"):
+
+1. **Itemize by line and tie to revenue:** list each vendor/category, exact dollar amount, timing, and how it supports the core revenue-generating product or service.
+2. **Back figures with documentation:** attach vendor quotes, pro-forma invoices, published pricing screenshots, or a detailed monthly operating-runway budget for any working-capital lines.
+3. **Separate eligible vs. prohibited uses:** confirm every line is eligible under the program (e.g., SBA Microloans allow working capital, inventory, supplies, furniture, fixtures, and equipment, and prohibit existing debt refinancing, real estate, and personal/owner draws).
+4. **Expect controlled disbursement:** many microlenders and CDFIs pay major equipment or vendor lines **directly to the vendor** (or release funds against paid receipts) rather than wiring an unrestricted lump sum into checking. Build that expectation into vendor timing and quotes.
 
 ## 8. Tiered requests ("ask for more, accept less")
 
@@ -186,17 +199,17 @@ Compute the monthly payment for each tier and compare it with projected monthly 
 2. Confirm entity status, EIN, and business bank account; separate business and personal activity.
 3. Clean up the books: reconcile accounts, produce balance sheet, P&L, cash flow.
 4. Build the owner investment schedule and skin-in-the-game percentage (§5) and the execution/traction summary (§6).
-5. Draft business plan, tiered use of funds, and projections with downside case (§7–§8).
+5. Draft business plan, specific quote-backed tiered use of funds, and projections with downside case (§7–§8).
 6. Review the owner's credit reports; lower utilization if feasible.
 7. Meet a free advisor (SBDC/SCORE) to review the package.
 
 **Lender outreach**
 8. Shortlist lenders by fit and service area (§2, §4, §9).
 9. Draft (do not send without approval) a short inquiry asking about startup eligibility, criteria, documents, soft-pull options, and realistic amounts.
-10. Hold conversations, record each lender's requirements and feedback, and update this skill with what was learned.
+10. Run discovery and soft pre-screening in parallel, record each lender's requirements and feedback, and update this skill with what was learned.
 
 **Application and underwriting**
-11. Submit only with the owner's approval; keep a copy of everything submitted.
+11. Submit formal applications in series, only with the owner's approval; keep a copy of everything submitted.
 12. Answer follow-ups quickly and consistently; provide evidence for equity injection and income.
 13. Compare offers (§10) and review guarantee, lien, and covenant terms before the owner signs.
 14. After closing: record the loan in the books, calendar payments and reporting covenants, and keep use-of-funds records.
@@ -216,4 +229,4 @@ Compute the monthly payment for each tier and compare it with projected monthly 
 - MSBDC: https://msbdc.org/services.html ; SCORE: https://www.score.org/
 - Kiva U.S.: https://www.kiva.org/borrow
 
-_Research current as of Dec 23, 2026. Re-verify figures before relying on them._
+_Research current as of Dec 24, 2026. Re-verify figures before relying on them._
