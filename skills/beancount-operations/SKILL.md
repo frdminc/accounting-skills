@@ -223,6 +223,8 @@ Replace `EntityA|EntityB` with the ledger's entity names and dates with the peri
 bean-query main.beancount -f text < queries/review-queue.bql
 ```
 
+**Leading-comment quirk (`beanquery 0.2.0`).** If a `.bql` file read from standard input, or a query string, starts with a leading comment line (`--`, `#`, or `;`) before `SELECT`, `bean-query` silently skips the query: it prints no result and still exits 0. Always start executable BQL files and queries directly with `SELECT`, put any description in the file name or a README, and check that the output is non-empty (for CSV, at least the header row) before using it. A comment placed after the query fails with a parse error instead.
+
 **P&L by entity and month**
 
 ```sql

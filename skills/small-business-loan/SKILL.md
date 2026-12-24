@@ -55,6 +55,21 @@ Use the classic credit factors and prepare evidence for each:
 
 For pre-revenue startups, lenders commonly rely on the owner's personal credit, outside income, equity injection, collateral, and the quality of the plan and projections. Consumer personal loans generally do **not** consider business plans or projections; SBA microloans and CDFIs do.
 
+## 3A. Personal financial statement, outside income, and narrative framing
+
+Practical underwriting points for the owner-level documents (SBA Form 413, Personal Financial Statement) and the business narrative. Verify program-specific rules against the current SOP before relying on them.
+
+1. **Future inheritance and assets the applicant does not own:** do not include letters about a future inheritance, or property owned by family members that is not titled in the applicant's name. Form 413 and collateral underwriting count only assets the applicant legally owns and holds title to **today**. Mentioning a future inheritance adds no credit strength and can backfire (it can look like padding or raise questions about the accuracy of the statement).
+2. **Low or $0 housing cost in a multigenerational household:** a legitimately low or $0 monthly housing cost, described professionally as living in a **multigenerational household**, helps global cash flow on Form 413 because it lowers the applicant's personal monthly living and debt-service obligations. Report it accurately and consistently with bank statements.
+3. **Framing a prior closed business:** never tell a lender that the owner "wishes they had taken out loans" for a prior closed business; it can trigger a creditor-loss reflex and worries about runway. Instead:
+   - Describe the operational lessons constructively: hiring specialists for vital work, pricing to cover returns and repairs, and pragmatic execution.
+   - If true, highlight that the prior business took **zero loans and zero credit cards**, paid for everything upfront without trade credit, and closed with **zero defaulted loans or unpaid creditors**.
+   - Omit uncollected receivables that were owed to the closed business.
+4. **Documenting new outside W-2 income:** **3 full months of W-2 pay stubs** is the underwriting sweet spot, matching the standard 3-month bank-statement window lenders request. **2 months** is the practical minimum, ideally with a brief employment verification letter. Provide matching bank statements showing the deposits.
+5. **Personal credit cards:** disclose personal credit card balances strictly on the Personal Financial Statement (Form 413), not in the business narrative. Before the credit pull, reduce utilization on any single card (especially above 50%) and overall utilization (below 30%) where feasible.
+6. **Framing the request:** present the loan as fixed-term business financing for itemized equipment and working capital, not as a substitute for personal credit cards or as "more time to become profitable."
+7. **SBA equity injection (SOP 50 10 8.1):** equity injection must be verifiable cash or assets. Borrowed funds count toward the injection only if repayment is demonstrated from a source outside the business (for example, outside W-2 income), not from the business's own cash flow. Keep evidence (statements, deposit records, repayment source) as described in section 3.
+
 ## 4. Choosing and sequencing lenders
 
 1. **Start with free advisors:** the local Small Business Development Center (SBDC) and SCORE offer free or low-cost help with business plans, projections, and lender readiness. SBDCs may require a short online training before advising pre-launch businesses.
@@ -109,7 +124,8 @@ Prepare one organized folder (PDF bundle) with:
 - **Financial projections:** monthly for year 1, then annual for years 2–3 (SBA suggests up to five years), with assumptions listed, base and downside cases, and projected debt-service coverage.
 - **Financial statements:** opening balance sheet (with owner contributions), current balance sheet, P&L, cash-flow statement from clean double-entry books; bank statements for business accounts.
 - **Owner investment schedule** (§5) and **execution/traction summary** (§6).
-- **Personal financial statement** (e.g., SBA Form 413) and personal tax returns (often 2–3 years), business tax returns if any.
+- **Personal financial statement** (e.g., SBA Form 413) and personal tax returns (often 2–3 years), business tax returns if any. List personal credit card balances here (not in the business narrative), and show any low or $0 housing cost accurately (see §3A).
+- **Outside income proof:** for new W-2 income, 3 full months of pay stubs (2 months minimum, ideally with an employment verification letter) and matching bank statements.
 - **Debt schedule:** existing business and personal debts, payments, rates, maturities.
 - **Resumes** showing relevant experience.
 - **Narrative / cover letter:** who, what, why now, how much, what it buys, how it is repaid, and why this lender.
@@ -160,6 +176,8 @@ Compute the monthly payment for each tier and compare it with projected monthly 
 - Loan request far above what cash flow or the plan supports.
 - Inconsistency between the application, tax returns, bank statements, and books.
 - Ineligible ownership/citizenship for SBA programs.
+- Padding the personal financial statement with unowned assets or future inheritance, or describing a prior closed business in ways that suggest creditor losses or a wish for past borrowing (see §3A).
+- High utilization on personal credit cards, especially a single card above 50% or overall utilization above 30%.
 
 ## 12. Step-by-step workflow
 

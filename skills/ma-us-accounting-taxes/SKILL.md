@@ -29,7 +29,8 @@ description: Use when setting up small-business bookkeeping, categorizing transa
    - Credit card payments & inter-account transfers -> Asset/Liability transfers (must net to zero).
 3. **Map expense accounts 1-to-1 to IRS Schedule C lines:**
    - Line 8 Advertising | Line 9 Car & Truck | Line 11 Contract Labor | Line 15 Insurance | Line 17 Legal & Professional | Line 18 Office Expense | Line 20 Rent/Lease | Line 22 Supplies | Line 23 Taxes & Licenses | Line 24a Travel | Line 24b Deductible Meals (50%) | Line 25 Utilities | Line 27a Other Expenses (Software/SaaS, Bank/Merchant Fees, Hosting, Dues).
-4. **Receipt & record retention (IRS Pub 583):**
+4. **Personal-to-business converted equipment:** property previously owned personally and later contributed or converted to business use is generally **ineligible for Section 179 expensing and bonus depreciation**. Its depreciable tax basis is the **lesser of fair market value (FMV) at conversion or the adjusted original cost basis**. An Operating Agreement contribution schedule or Exhibit A should therefore record both the FMV at contribution/conversion and the original cost and adjusted tax basis for each asset. Confirm depreciation treatment with a CPA.
+5. **Receipt & record retention (IRS Pub 583):**
    - Retain itemized receipts (vendor, date, amount, items, business purpose) — bank statements alone are insufficient.
    - Keep general tax records **3 years** (best practice: **6–7 years**); employment tax records **4 years**; bad debt / worthless securities **7 years**; asset/equipment basis records **life of asset + 3 years**; filed returns & W-9s **indefinitely**.
 
@@ -57,6 +58,9 @@ Run at the end of each month (or before any tax review):
 - **1099-NEC & W-9 Compliance:**
   - Always collect **Form W-9** before paying US non-corporate contractors (avoids 24% backup withholding).
   - **2026 Threshold:** **$2,000** for payments made in 2026 (up from $600 for 2025 payments; inflation-adjusted after 2026). Due **Jan 31**. E-file mandatory (IRIS/FIRE) if filing **>= 10** aggregate information returns.
+  - **Form 1099-MISC:** the same **$2,000** threshold applies to most 1099-MISC payments starting in 2026. **Royalty trap:** royalties of **$10** or more are still reportable on **Form 1099-MISC Box 2**, so do not describe discretionary grants or contractor payments as royalties.
+- **Contributor grants and international payouts:** before issuing contributor grants or contractor payments, collect **Form W-9** from US persons or **Form W-8BEN** (individuals) / **Form W-8BEN-E** (entities) from non-US persons, withhold where required (24% backup withholding for a missing or invalid US TIN; up to 30% on US-source payments to foreign persons unless reduced by treaty), and run **OFAC** sanctions screening on payees.
+- **Massachusetts independent contractor test (M.G.L. c. 149, § 148B):** for Massachusetts wage and hour purposes, an individual performing services is presumed to be an employee unless the hiring entity proves all three ABC prongs: (A) freedom from control and direction, (B) the service is performed **outside the usual course of the business** of the employer, and (C) the individual is customarily engaged in an independently established trade or business of the same nature. Prong B is especially strict, so treating people who do the business's core work as contractors is high-risk. Review contractor arrangements, and any grants tied to contributed work, with Massachusetts employment counsel.
 - **Form 1099-K:** Federal TPSO threshold is **> $20,000 AND > 200 transactions** (all business income remains taxable regardless of receiving a 1099-K).
 - **2026 Standard Mileage Rate (Mid-Year Split!):**
   - **Jan 1 – Jun 30, 2026:** **72.5¢/mile** (business).
@@ -87,6 +91,8 @@ Run at the end of each month (or before any tax review):
   - **Prewritten software AND SaaS (remotely accessed prewritten software)** are **taxable at 6.25%** in MA.
   - Pure **custom software** and professional consulting/services are generally **exempt** — always state services separately on invoices.
   - Purchases of taxable software/equipment from out-of-state vendors without MA tax require **6.25% MA use tax**.
+  - **Proposed 830 CMR 64H.1.10 (Computer Software and Related Transactions):** MA DOR published a proposed regulation on **Dec 4, 2026** (with a proposal to repeal 830 CMR 64H.1.3); public hearing **Jan 13, 2027**; the proposed text applies to tax periods on and after **Apr 1, 2027**. It clarifies sales tax on software, SaaS, and digital products, and its proposed examples treat platform-as-a-service and infrastructure-as-a-service as taxable standardized software. It is **proposed only** and may change; track adoption.
+  - **Physical vs. economic nexus:** a business with a Massachusetts physical presence is an in-state seller and must register and collect tax from the first dollar of taxable sales; the **$100,000** economic-nexus threshold applies only to out-of-state remote sellers without a Massachusetts physical presence.
   - Meals tax (if applicable): **6.25%** state + optional **0.75%** local (**7.00%** total).
 - **MA 1099-NEC & 1099-K Trap:**
   - **MA does NOT accept IRS CF/SF as a substitute** — file 1099s **directly with MA DOR via MassTaxConnect** (e-file required if >= 50 forms).
