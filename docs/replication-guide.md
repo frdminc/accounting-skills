@@ -20,6 +20,7 @@ are synthetic.
 | Operating rules: guardrails, import loop, BQL recipes, close, errors | [`skills/beancount-operations/`](../skills/beancount-operations/SKILL.md) |
 | Bookkeeping and tax checklists (US federal and Massachusetts) | [`skills/ma-us-accounting-taxes/`](../skills/ma-us-accounting-taxes/SKILL.md) |
 | Massachusetts LLC formation and DBA-to-LLC move | [`skills/ma-llc-formation-ops/`](../skills/ma-llc-formation-ops/SKILL.md) |
+| Small-business and startup loan preparation | [`skills/small-business-loan/`](../skills/small-business-loan/SKILL.md) |
 | Research behind the skills | [`research/`](../research/) |
 
 ## 2. Install the toolchain
@@ -213,6 +214,7 @@ use `skills/<name>/SKILL.md`), or point the agent at the files directly:
 - `skills/beancount-operations/`
 - `skills/ma-us-accounting-taxes/`
 - `skills/ma-llc-formation-ops/`
+- `skills/small-business-loan/`
 
 Give the assistant these standing rules: banks are read-only; never send
 messages, drafts only; never invent amounts; propose judgment calls and ask the

@@ -2,7 +2,7 @@
 
 Agent skills, primary-source research briefs, and a replicable multi-entity [Beancount](https://beancount.github.io/) starter ledger for Massachusetts LLC formation and operations, Massachusetts and US Federal small-business accounting and taxes, and operating a Beancount plain-text ledger, plus preparing and improving the odds of small-business and startup loans.
 
-Each skill is a self-contained `SKILL.md` (YAML front matter with `name` and `description`, followed by Markdown instructions) that an AI agent can load when a matching task comes up. Each research brief records the sources behind the matching skill, checked on December 22, 2026. The skills were updated with additional verified findings on December 23, 2026. The starter ledger and replication guide show how the pieces fit together in a working setup.
+Each skill is a self-contained `SKILL.md` (YAML front matter with `name` and `description`, followed by Markdown instructions) that an AI agent can load when a matching task comes up. Each research brief records the sources behind the matching skill, checked on December 22, 2026. The skills were updated with additional verified findings on December 23, 2026, and the small-business-loan skill again on December 24, 2026. The starter ledger and replication guide show how the pieces fit together in a working setup.
 
 > **Disclaimer:** These materials are general information and operational guidance. They are **not legal, tax, or accounting advice**. Fees, thresholds, and rules change; re-check the linked official sources (IRS, Massachusetts Secretary of the Commonwealth, Mass.gov, Massachusetts DOR) before relying on any figure, and consult a licensed attorney or CPA for decisions about a specific situation.
 
@@ -45,6 +45,40 @@ Each skill is a self-contained `SKILL.md` (YAML front matter with `name` and `de
 3. To start a ledger, copy `beancount-template/` and follow `docs/replication-guide.md`.
 4. Adapt account names, entity names, and file layout to your own ledger or business; the skills describe generic conventions rather than any particular setup.
 5. Before acting on a fee, threshold, or deadline, have the agent re-verify it on the official source and state the date checked.
+
+## Repository layout
+
+```text
+README.md                          this file
+LICENSE                            MIT
+skills/
+  beancount-operations/SKILL.md
+  ma-llc-formation-ops/SKILL.md
+  ma-us-accounting-taxes/SKILL.md
+  small-business-loan/SKILL.md
+research/                          source briefs behind the skills
+  beancount-operations-and-oss-patterns.md
+  ma-llc-formation-ops.md
+  ma-us-accounting-and-oss.md
+docs/
+  replication-guide.md             step-by-step setup of the whole stack
+beancount-template/                synthetic multi-entity starter ledger
+  README.md
+  main.beancount                   root file (includes, plugins)
+  commodities.beancount
+  chart.yaml                       source of truth for accounts and businesses
+  accounts.beancount               generated from chart.yaml
+  accounts-map.yaml                source account -> Beancount account mapping
+  transactions/2026-sample.beancount
+  prices/prices.beancount
+  rules/                           categorization and transfer rules (+ .example copies)
+  queries/                         saved BQL queries and their README
+  scripts/                         import_plaid.py, gen-accounts.py, business_totals.py,
+                                   validate.py, backup.sh
+  imports/plaid/examples/          synthetic CSVs for trying the importer
+  tests/                           pytest suite and synthetic fixtures
+  justfile, requirements.txt
+```
 
 ## License
 
