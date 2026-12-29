@@ -107,6 +107,18 @@ What the importer does:
 - Writes year files via a temporary file, runs `bean-check`, and rolls back on
   failure.
 
+For incremental imports, pull every mapped bank, credit card, loan, and
+investment account, and follow every pagination cursor. Start several days
+before the previous import to catch late-posting transactions; a posted
+transaction may have a different id from its earlier pending version. Preserve
+the exported amounts and apply sign conventions through the account map.
+Pass a specific dated folder to both the dry run and the import to limit their
+counts to that download. Transfer matching only pairs new rows within the same
+import run. The unmatched-transfer review file is replaced by each import that
+adds transactions, so use the ledger-wide review backlog query to find all
+outstanding items. Check the diff before committing: rewriting a year file can
+reorder earlier entries within the same day.
+
 For older history without source ids, export CSVs from the bank and give each
 row a stable hash id (date, signed amount, description, source account) before
 importing, so dedupe still works.
