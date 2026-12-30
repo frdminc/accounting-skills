@@ -92,6 +92,52 @@ bank accounts in `chart.yaml` and `accounts-map.yaml`.
 - Personal spending paid from a business account is an owner draw, and personal
   money put into a business account is an owner contribution, not revenue.
 
+## Categorization rules: date bounds, splits and confidence metadata
+
+`rules/rules.yaml` applies the first matching rule. A rule can be limited by
+`source` (exact account, or a regex with `source_regex: true`), `amount`,
+`direction` (`in` or `out`), and date.
+
+**Date bounds.** Optional `min_date` and `max_date` are inclusive ISO dates
+(`YYYY-MM-DD`). A transaction before `min_date` or after `max_date` skips that
+rule. Rules without bounds apply to every date. To change categorization at the
+start of a year, set `max_date: "2026-12-31"` on the old rule and
+`min_date: "2027-01-01"` on the new one. Invalid dates, or a `min_date` after
+`max_date`, stop the import with an error.
+
+**Fixed-amount splits.** Set both `split_account` and `split_fixed_usd` to put
+up to that USD amount in `split_account` and any remainder in the rule's
+`account`:
+
+```yaml
+  - match: '(?i)EXAMPLE CLOUD STORAGE'
+    direction: out
+    min_date: "2027-01-01"
+    account: Expenses:AcmeConsulting:Other:Software
+    split_account: Expenses:Personal:Subscriptions
+    split_fixed_usd: "10.00"
+    meta: {business_confidence: "high"}
+```
+
+A $35.00 charge books $10.00 to personal subscriptions and $25.00 to business
+software. A charge of $10.00 or less goes entirely to `split_account` as a
+single posting. Optional `split_fixed_only_meta` replaces `meta` in that case.
+Incoming rows matching a split rule are treated as refunds and allocated in
+reverse; use `direction: out` to limit the rule to charges. Splits require USD.
+
+**Business-confidence and review metadata.**
+
+| Metadata | Values | Meaning |
+| --- | --- | --- |
+| `business_confidence` | `high` | Clear business expense |
+| `business_confidence` | `medium` | Likely business; verify the business share |
+| `business_confidence` | `mixed` | Mixed personal/business use |
+| `business_confidence` | `low` | Personal or primarily consumer spending |
+| `payment_source` | `personal-card` | Business expense paid from a personal account |
+| `review` | `reimburse-or-owner-contrib` | Reimburse the owner or record an owner contribution |
+| `review` | `verify-business-pct` | Confirm the business-use percentage |
+| `review` | `split-personal-business` | Allocate a mixed charge manually |
+
 ## CSV columns and signs
 
 The importer accepts common column-name variants (`id`/`transaction_id`/`plaid_id`,

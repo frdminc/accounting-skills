@@ -129,6 +129,12 @@ importing, so dedupe still works.
   account, exact amount or direction, and can attach metadata such as
   `review: "business-guess"` or `evidence`. Put specific rules (source + amount)
   before generic vendor rules.
+- Rules also accept inclusive `min_date` and `max_date` (`YYYY-MM-DD`) for
+  year-to-year changes, and `split_account` plus `split_fixed_usd` to divide a
+  mixed charge between personal and business accounts. Record confidence with
+  `business_confidence` (`high`, `medium`, `mixed`, `low`), and use
+  `payment_source` and `review` to track business expenses paid personally.
+  See "Categorization rules" in `beancount-template/README.md`.
 - `rules/transfers.yaml`: account pairs whose opposite-sign rows of the same
   amount within `window_days` merge into one transfer with both ids. Rows that
   look like transfers but do not match are tagged `#transfer-review` and listed

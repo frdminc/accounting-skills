@@ -103,6 +103,8 @@ Metadata keys start with a lowercase letter. Use one key per meaning and keep it
 | `receipt` or `document` | transaction | Relative path to the receipt; Fava's `link_documents` plugin links `document` metadata to Document entries |
 | `review` | transaction | Review reason, e.g. `"business-guess"`, `"personal-review"` |
 | `evidence` | transaction | Citation for the categorization (receipt, email, owner decision) |
+| `business_confidence` | transaction | Confidence that the charge is a business expense: `high`, `medium`, `mixed`, or `low` |
+| `payment_source` | transaction | `personal-card` when a business expense was paid from a personal account; reimburse or record an owner contribution |
 | `schedule_c_line` | open | Tax line for the category |
 | `vendor_1099` | open or transaction | `"candidate"` / `"yes"` / `"no"` for contractor reporting review |
 | `business` | open | Entity that owns a bank or card account |
@@ -183,6 +185,12 @@ Apply rules in this order; stop at the first match:
 6. **Review queue:** anything left goes to `Expenses:Uncategorized` / `Income:Uncategorized` or gets `review:` metadata. AI suggestions are proposals in the review list, never silent writes.
 
 Record the reason for each suggestion. Direction sanity check: money in suggesting an expense account, or money out suggesting income, is usually wrong (refunds excepted).
+
+Date-scoped rules can limit categorization with `min_date` and `max_date`
+(inclusive `YYYY-MM-DD`), preserving earlier years when a policy changes.
+A rule with `split_account` and `split_fixed_usd` books up to the fixed amount
+to one account and the remainder to the rule's main account. Record the
+owner's confidence in business use with `business_confidence`.
 
 ### Step 6: Write, check, review the diff
 

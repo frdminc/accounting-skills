@@ -7,16 +7,36 @@
 #                it as a regex when source_regex: true)
 #   amount:      exact signed amount after the per-account sign convention
 #   direction:   in (amount > 0) or out (amount < 0)
+#   min_date:    ISO YYYY-MM-DD, inclusive; skip the rule for earlier rows
+#   max_date:    ISO YYYY-MM-DD, inclusive; skip the rule for later rows
+#                (a rule without date bounds applies to every date)
 # Optional effects:
 #   meta:        extra transaction metadata, e.g. review: "business-guess"
 #   resolves_transfer: true clears #transfer-review; implied when the account
 #                is Assets/Liabilities/Equity.
+#   split_account + split_fixed_usd: up to split_fixed_usd goes to
+#                split_account; any remainder goes to account. A charge at or
+#                below split_fixed_usd goes entirely to split_account.
+#   split_fixed_only_meta: optional metadata replacing meta when the whole
+#                charge goes to split_account.
+#
+# Business-confidence metadata (how defensible a charge is as a business expense):
+#   business_confidence: high    clear business expense
+#                        medium  likely business; verify the business share
+#                        mixed   mixed personal/business use
+#                        low     personal or primarily consumer spending
+#   payment_source: "personal-card"  business expense paid from a personal
+#                   account; reimburse from the business or record an owner
+#                   contribution
 #
 # Review metadata (list the backlog with queries/review-backlog.bql):
 #   business-guess   business assignment is a guess; owner to confirm
 #   personal-guess   personal is a guess (could be business or mixed use)
 #   personal-review  personal by default, but could be a business supply
 #   evidence         assignment backed by a receipt/email cited in `evidence`
+#   reimburse-or-owner-contrib  business expense paid personally
+#   verify-business-pct         confirm the business-use percentage
+#   split-personal-business     allocate a mixed charge manually
 #
 # Review workflow:
 #   1. Import (scripts/import_plaid.py). Rows no rule matches go to
@@ -144,3 +164,50 @@ rules:
     source_regex: true
     source: '^Liabilities:'
     account: Expenses:Personal:Interest
+
+  # ---------------------------------------------------------------------------
+  # Date-scoped year cutover, fixed splits and business-confidence metadata
+  # ---------------------------------------------------------------------------
+  # Previous-year treatment is preserved; the new treatment starts on the
+  # cutover date. Both bounds are inclusive.
+  - match: '(?i)EXAMPLE DEV TOOL'
+    max_date: "2026-12-31"
+    account: Expenses:Personal:Subscriptions
+
+  - match: '(?i)EXAMPLE DEV TOOL'
+    source: Assets:ExampleBank:AcmeConsulting
+    direction: out
+    min_date: "2027-01-01"
+    account: Expenses:AcmeConsulting:Other:Software
+    meta: {business_confidence: "high"}
+
+  - match: '(?i)EXAMPLE DEV TOOL'
+    source: Assets:ExampleBank:Checking
+    direction: out
+    min_date: "2027-01-01"
+    account: Expenses:AcmeConsulting:Other:Software
+    meta: {business_confidence: "high", payment_source: "personal-card", review: "reimburse-or-owner-contrib"}
+
+  - match: '(?i)EXAMPLE AI ASSISTANT'
+    source: Assets:ExampleBank:Checking
+    direction: out
+    min_date: "2027-01-01"
+    account: Expenses:AcmeConsulting:Other:Software
+    meta: {business_confidence: "medium", payment_source: "personal-card", review: "verify-business-pct"}
+
+  # Mixed use: fixed $10.00 personal portion; the remainder is business.
+  - match: '(?i)EXAMPLE CLOUD STORAGE'
+    source: Assets:ExampleBank:Checking
+    direction: out
+    min_date: "2027-01-01"
+    account: Expenses:AcmeConsulting:Other:Software
+    split_account: Expenses:Personal:Subscriptions
+    split_fixed_usd: "10.00"
+    meta: {business_confidence: "high", payment_source: "personal-card", review: "reimburse-or-owner-contrib"}
+    split_fixed_only_meta: {business_confidence: "low"}
+
+  # Mixed use without an agreed split: flag for manual allocation.
+  - match: '(?i)EXAMPLE MEMBERSHIP BUNDLE'
+    direction: out
+    account: Expenses:Personal:Subscriptions
+    meta: {business_confidence: "mixed", review: "split-personal-business"}

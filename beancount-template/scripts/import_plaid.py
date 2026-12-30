@@ -140,6 +140,16 @@ class Rule:
     # Clears the #transfer-review tag when this rule matches. Implied when the
     # rule's account is a balance-sheet account (Assets/Liabilities/Equity).
     resolves_transfer: bool = False
+    # Optional inclusive date bounds (ISO YYYY-MM-DD). A rule with a bound is
+    # skipped for transactions outside [min_date, max_date]. None = unbounded.
+    min_date: date | None = None
+    max_date: date | None = None
+    # Optional fixed split: up to split_fixed_usd goes to split_account; any
+    # remainder goes to the rule's main account.
+    split_account: str | None = None
+    split_fixed_usd: Decimal | None = None
+    # Optional replacement metadata when the whole charge goes to split_account.
+    split_fixed_only_meta: dict[str, str] | None = None
 
 
 @dataclass
@@ -310,6 +320,63 @@ def load_account_map(path: Path) -> list[AccountMapEntry]:
     return entries
 
 
+def parse_rule_date(value: object, path: Path, match: object, key: str) -> date | None:
+    """Parse an optional rule min_date/max_date (ISO YYYY-MM-DD, inclusive).
+
+    PyYAML loads an unquoted YYYY-MM-DD as datetime.date; quoted values arrive
+    as strings. Both are accepted.
+    """
+    if value is None or value == "":
+        return None
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    text = str(value).strip()
+    try:
+        return datetime.strptime(text, "%Y-%m-%d").date()
+    except ValueError:
+        raise SystemExit(
+            f"{path}: rule {match!r}: {key} must be an ISO date YYYY-MM-DD, got {text!r}"
+        )
+
+
+def parse_rule_split(
+    raw: dict, path: Path
+) -> tuple[str | None, Decimal | None, dict[str, str] | None]:
+    has_account = "split_account" in raw
+    has_amount = "split_fixed_usd" in raw
+    prefix = f"{path}: rule {raw.get('match')!r}"
+    if not has_account and not has_amount:
+        if "split_fixed_only_meta" in raw:
+            raise SystemExit(f"{prefix}: split_fixed_only_meta requires a split")
+        return None, None, None
+    if not (has_account and has_amount) or not raw.get("split_account"):
+        raise SystemExit(f"{prefix}: split_account and split_fixed_usd must be set together")
+    try:
+        fixed = Decimal(str(raw["split_fixed_usd"]))
+    except InvalidOperation:
+        raise SystemExit(f"{prefix}: split_fixed_usd must be a positive USD amount")
+    try:
+        valid = (
+            fixed.is_finite()
+            and fixed > 0
+            and fixed == fixed.quantize(Decimal("0.01"))
+        )
+    except InvalidOperation:
+        valid = False
+    if not valid:
+        raise SystemExit(f"{prefix}: split_fixed_usd must be a positive USD amount in whole cents")
+    only_meta = raw.get("split_fixed_only_meta")
+    if "split_fixed_only_meta" in raw and not isinstance(only_meta, dict):
+        raise SystemExit(f"{prefix}: split_fixed_only_meta must be a mapping")
+    return (
+        str(raw["split_account"]),
+        fixed.quantize(Decimal("0.01")),
+        {str(k): str(v) for k, v in only_meta.items()} if only_meta is not None else None,
+    )
+
+
 def load_rules(path: Path) -> list[Rule]:
     if not path.exists():
         return []
@@ -321,6 +388,13 @@ def load_rules(path: Path) -> list[Rule]:
         if direction is not None and str(direction) not in {"in", "out"}:
             raise SystemExit(f"{path}: rule {raw.get('match')!r}: direction must be in or out")
         account = str(raw["account"])
+        min_date = parse_rule_date(raw.get("min_date"), path, raw.get("match"), "min_date")
+        max_date = parse_rule_date(raw.get("max_date"), path, raw.get("match"), "max_date")
+        if min_date is not None and max_date is not None and min_date > max_date:
+            raise SystemExit(
+                f"{path}: rule {raw.get('match')!r}: min_date {min_date} is after max_date {max_date}"
+            )
+        split_account, split_fixed_usd, split_fixed_only_meta = parse_rule_split(raw, path)
         rules.append(
             Rule(
                 pattern=re.compile(raw["match"]),
@@ -332,6 +406,11 @@ def load_rules(path: Path) -> list[Rule]:
                 meta={str(k): str(v) for k, v in (raw.get("meta") or {}).items()},
                 resolves_transfer=bool(raw.get("resolves_transfer"))
                 or account.split(":", 1)[0] in {"Assets", "Liabilities", "Equity"},
+                min_date=min_date,
+                max_date=max_date,
+                split_account=split_account,
+                split_fixed_usd=split_fixed_usd,
+                split_fixed_only_meta=split_fixed_only_meta,
             )
         )
     return rules
@@ -462,6 +541,10 @@ def resolve_account(
 def match_rule(rules: list[Rule], txn: RawTxn) -> Rule | None:
     text_fields = [txn.merchant, txn.name]
     for rule in rules:
+        if rule.min_date is not None and txn.date < rule.min_date:
+            continue
+        if rule.max_date is not None and txn.date > rule.max_date:
+            continue
         if rule.source:
             if rule.source_regex:
                 if not re.search(rule.source, txn.source_account):
@@ -482,6 +565,44 @@ def match_rule(rules: list[Rule], txn: RawTxn) -> Rule | None:
 def apply_rule(rules: list[Rule], txn: RawTxn) -> str | None:
     rule = match_rule(rules, txn)
     return rule.account if rule else None
+
+
+def rule_split_postings(
+    rule: Rule | None, txn: RawTxn
+) -> tuple[list[tuple[str, Decimal, str]] | None, dict[str, str]]:
+    """Return split postings and the rule metadata for one transaction.
+
+    Incoming rows are treated as refunds and allocated in reverse.
+    """
+    if rule is None:
+        return None, {}
+    if rule.split_account is None or rule.split_fixed_usd is None:
+        return None, rule.meta
+    if txn.currency != "USD":
+        raise SystemExit(
+            f"{txn.path}: {txn.plaid_id}: fixed split requires USD, got {txn.currency}"
+        )
+    total = txn.amount.copy_abs().quantize(Decimal("0.01"))
+    if total <= rule.split_fixed_usd:
+        meta = (
+            rule.split_fixed_only_meta
+            if rule.split_fixed_only_meta is not None
+            else rule.meta
+        )
+        return [
+            (txn.source_account, txn.amount, txn.currency),
+            (rule.split_account, -txn.amount, txn.currency),
+        ], meta
+    fixed = rule.split_fixed_usd
+    remainder = total - fixed
+    if txn.amount > 0:
+        fixed = -fixed
+        remainder = -remainder
+    return [
+        (txn.source_account, txn.amount, txn.currency),
+        (rule.split_account, fixed, txn.currency),
+        (rule.account, remainder, txn.currency),
+    ], rule.meta
 
 
 def default_other_account(txn: RawTxn) -> str:
@@ -1128,9 +1249,11 @@ def main(argv: list[str] | None = None) -> int:
                     extra_meta.pop("transfer_review", None)
                     unmatched_review.remove(txn)
                     extra_meta["transfer_resolved"] = "rule"
-                for key, value in rule.meta.items():
-                    extra_meta[key] = value
-            block = format_transaction(txn, other, extra_meta=extra_meta, tags=tags)
+            split_postings, rule_meta = rule_split_postings(rule, txn)
+            extra_meta.update(rule_meta)
+            block = format_transaction(
+                txn, other, extra_meta=extra_meta, tags=tags, postings=split_postings
+            )
 
         # Count uncategorized legs (absolute amount of the uncategorized posting).
         if re.search(r"  (Expenses|Income):Uncategorized  ", block):
