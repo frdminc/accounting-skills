@@ -138,6 +138,38 @@ reverse; use `direction: out` to limit the rule to charges. Splits require USD.
 | `review` | `verify-business-pct` | Confirm the business-use percentage |
 | `review` | `split-personal-business` | Allocate a mixed charge manually |
 
+## Owner transfers, manual review, and manual processor statements
+
+An amount or a generic bank description alone does not prove that a deposit is
+an owner contribution. Add `owner_transfer` to such a rule:
+
+- `name_match`: optional regex identifying the owner as the sender in the
+  transaction name, merchant, or additional description.
+- `account` and `match`: the account and description of the corresponding
+  posted outflow. The amount must be equal and opposite, in the same currency.
+- `window_days`: the deposit may arrive on the same day or up to this many days
+  later (default 5).
+- `generic_match`: optional regex; only deposits with this description can be
+  paired by outflow.
+
+The importer reads the current input, previously imported ledger transactions,
+and saved exports under `imports/plaid/`. Pending rows are ignored, and each
+outflow supports only one deposit. Ambiguous or unmatched deposits fall through
+to later rules. Put a fallback rule after it with `manual_review: true`; that
+tags the entry `#manual-review` and adds it to
+`reviews/unmatched-transfers.txt`. See
+`rules/categorization-rules.example.yaml` for synthetic examples.
+
+Give each manually downloaded payment-processor account its own ledger account.
+Record receipts gross to income, with the fee as a separate expense, and record
+payouts to a bank as transfers through `Assets:Transfers:InTransit` on both
+sides. If no statement establishes the balance, leave it unconfirmed: do not
+create an opening amount or a balance assertion, and never use `pad`.
+
+An asset in `chart.yaml` can set its own `open_date` and a `comments` list.
+`scripts/gen-accounts.py` writes both to `accounts.beancount`, so the comments
+survive regeneration.
+
 ## CSV columns and signs
 
 The importer accepts common column-name variants (`id`/`transaction_id`/`plaid_id`,

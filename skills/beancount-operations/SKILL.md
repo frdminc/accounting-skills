@@ -192,6 +192,12 @@ A rule with `split_account` and `split_fixed_usd` books up to the fixed amount
 to one account and the remainder to the rule's main account. Record the
 owner's confidence in business use with `business_confidence`.
 
+Do not classify a bank deposit as an owner contribution from its amount alone.
+Use an `owner_transfer` rule to require the owner's name or a unique matching
+outflow, and send other deposits to manual review with `manual_review: true`.
+For processor accounts without statements, leave balances unconfirmed and add
+neither opening amounts nor balance assertions.
+
 ### Step 6: Write, check, review the diff
 
 ```bash

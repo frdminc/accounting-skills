@@ -150,6 +150,9 @@ class Rule:
     split_fixed_usd: Decimal | None = None
     # Optional replacement metadata when the whole charge goes to split_account.
     split_fixed_only_meta: dict[str, str] | None = None
+    owner_transfer: dict | None = None
+    owner_matches: dict[str, dict[str, str]] = field(default_factory=dict)
+    manual_review: bool = False
 
 
 @dataclass
@@ -193,6 +196,7 @@ class RawTxn:
     cash_account: str | None = None
     securities_account: str | None = None
     dividend_account: str | None = None
+    owner_details: str = ""
 
 
 def norm_key(key: str) -> str:
@@ -395,6 +399,7 @@ def load_rules(path: Path) -> list[Rule]:
                 f"{path}: rule {raw.get('match')!r}: min_date {min_date} is after max_date {max_date}"
             )
         split_account, split_fixed_usd, split_fixed_only_meta = parse_rule_split(raw, path)
+        owner_transfer = parse_owner_transfer(raw.get("owner_transfer"), path, raw.get("match"))
         rules.append(
             Rule(
                 pattern=re.compile(raw["match"]),
@@ -411,9 +416,193 @@ def load_rules(path: Path) -> list[Rule]:
                 split_account=split_account,
                 split_fixed_usd=split_fixed_usd,
                 split_fixed_only_meta=split_fixed_only_meta,
+                owner_transfer=owner_transfer,
+                manual_review=bool(raw.get("manual_review")),
             )
         )
     return rules
+
+
+def parse_owner_transfer(raw: object, path: Path, match: object) -> dict | None:
+    if raw is None:
+        return None
+    if not isinstance(raw, dict):
+        raise SystemExit(f"{path}: rule {match!r}: owner_transfer must be a mapping")
+    for key in ("account", "match"):
+        if not raw.get(key):
+            raise SystemExit(f"{path}: rule {match!r}: owner_transfer requires {key}")
+    window = raw.get("window_days", 5)
+    if isinstance(window, bool) or not isinstance(window, int) or window < 0:
+        raise SystemExit(f"{path}: rule {match!r}: owner_transfer window_days must be a non-negative integer")
+    return {
+        "account": str(raw["account"]),
+        "match": re.compile(str(raw["match"])),
+        "name_match": re.compile(str(raw["name_match"])) if raw.get("name_match") else None,
+        "generic_match": re.compile(str(raw["generic_match"])) if raw.get("generic_match") else None,
+        "window_days": window,
+    }
+
+
+def _owner_base_match(rule: Rule, txn: RawTxn) -> bool:
+    if rule.source and not (
+        re.search(rule.source, txn.source_account) if rule.source_regex else rule.source == txn.source_account
+    ):
+        return False
+    if rule.min_date and txn.date < rule.min_date:
+        return False
+    if rule.max_date and txn.date > rule.max_date:
+        return False
+    if rule.amount is not None and txn.amount != rule.amount:
+        return False
+    if rule.direction == "in" and txn.amount <= 0:
+        return False
+    if rule.direction == "out" and txn.amount >= 0:
+        return False
+    return any(f and rule.pattern.search(f) for f in (txn.merchant, txn.name))
+
+
+def prepare_owner_transfers(
+    rules: list[Rule],
+    new_txns: list[RawTxn],
+    parsed: list[RawTxn],
+    root: Path,
+    entries: list[AccountMapEntry] | None = None,
+) -> None:
+    """Resolve owner-transfer rules using posted outflows or the sender's name.
+
+    Each outflow can support only one incoming payment. Ambiguous matches are
+    left unresolved so later rules can send them to manual review.
+    """
+    if not any(
+        r.owner_transfer and any(_owner_base_match(r, t) for t in new_txns)
+        for r in rules
+    ):
+        return
+    from beancount.parser import parser
+    from beancount.core import data
+
+    ledger = []
+    for path in sorted((root / "transactions").glob("*.beancount")):
+        loaded, errors, _ = parser.parse_file(str(path))
+        if errors:
+            raise SystemExit(f"{path}: cannot read ledger for owner-transfer matching: {errors[0]}")
+        ledger.extend(e for e in loaded if isinstance(e, data.Transaction))
+
+    historical: list[RawTxn] = []
+    history_loaded = False
+
+    for rule in rules:
+        rule.owner_matches = {}
+        cfg = rule.owner_transfer
+        if not cfg:
+            continue
+        targets = [t for t in new_txns if not t.pending and _owner_base_match(rule, t)]
+        if not targets:
+            continue
+
+        # id -> (date, signed amount, currency)
+        outflows: dict[str, tuple[date, Decimal, str]] = {}
+
+        def add_rows(rows: list[RawTxn]) -> None:
+            for t in rows:
+                if t.pending or t.source_account != cfg["account"] or t.amount >= 0:
+                    continue
+                if any(f and cfg["match"].search(f) for f in (t.name, t.merchant)):
+                    outflows.setdefault(t.plaid_id, (t.date, t.amount, t.currency))
+
+        add_rows(parsed)
+        used: set[str] = set()
+        legacy = []
+        for e in ledger:
+            ident = str(e.meta.get("plaid_id") or e.meta.get("txn_id") or "")
+            linked = e.meta.get("owner_transfer_match")
+            if linked:
+                used.add(str(linked))
+            text = " ".join(str(x) for x in (e.payee, e.narration) if x)
+            for n, post in enumerate(e.postings):
+                if post.units is None:
+                    continue
+                if post.account == cfg["account"] and post.units.number < 0 and cfg["match"].search(text):
+                    key = ident or f"ledger:{e.meta.get('filename')}:{e.meta.get('lineno')}:{n}"
+                    outflows.setdefault(key, (e.date, post.units.number, post.units.currency))
+                if (
+                    not linked and rule.source == post.account and post.units.number > 0
+                    and (rule.amount is None or post.units.number == rule.amount)
+                    and rule.pattern.search(text)
+                    and any(q.account == rule.account for q in e.postings)
+                ):
+                    legacy.append((e.date, post.units.number, post.units.currency))
+
+        def candidates(when: date, amount: Decimal, currency: str) -> list[str]:
+            found = []
+            for key, (day, value, cur) in outflows.items():
+                if key in used or cur != currency or value != -amount:
+                    continue
+                delta = (when - day).days
+                if 0 <= delta <= cfg["window_days"]:
+                    found.append((delta, day, key))
+            return [key for _, _, key in sorted(found)]
+
+        # Saved Finance exports may contain an outflow that was imported earlier
+        # or supplied separately. Only read them when the current input lacks
+        # an outflow near one of the targets.
+        need_history = any(
+            not candidates(t.date, t.amount, t.currency) for t in targets
+        ) or any(not candidates(*item) for item in legacy)
+        if need_history and entries is not None:
+            if not history_loaded:
+                history_dir = root / "imports" / "plaid"
+                paths = discover_csvs(history_dir, []) if history_dir.exists() else []
+                for path in paths:
+                    rows, errs, _, _ = parse_files([path], entries, "USD")
+                    if not errs:
+                        historical.extend(rows)
+                history_loaded = True
+            add_rows(historical)
+
+        # Reserve outflows already used by older ledger entries.
+        for item in sorted(legacy):
+            cs = candidates(*item)
+            if cs:
+                used.add(cs[0])
+
+        unnamed: list[RawTxn] = []
+        for t in sorted(targets, key=lambda x: (x.date, x.plaid_id)):
+            fields = [f for f in (t.name, t.merchant, t.owner_details) if f]
+            if cfg["name_match"] and any(cfg["name_match"].search(f) for f in fields):
+                meta = {"owner_transfer_evidence": "owner named as sender"}
+                cs = candidates(t.date, t.amount, t.currency)
+                if len(cs) == 1:
+                    used.add(cs[0])
+                    meta["owner_transfer_match"] = cs[0]
+                rule.owner_matches[t.plaid_id] = meta
+            else:
+                generic = cfg["generic_match"]
+                primary = t.name or t.merchant
+                if generic:
+                    if not generic.search(primary):
+                        continue
+                    # Additional descriptive text that names another party makes
+                    # the deposit non-generic; don't pair it by amount alone.
+                    extras = [f for f in (t.merchant, t.owner_details) if f]
+                    if any(not generic.search(f) for f in extras):
+                        continue
+                unnamed.append(t)
+
+        options = {t.plaid_id: candidates(t.date, t.amount, t.currency) for t in unnamed}
+        counts: dict[str, int] = defaultdict(int)
+        for cs in options.values():
+            for key in cs:
+                counts[key] += 1
+        for t in unnamed:
+            cs = options[t.plaid_id]
+            if len(cs) == 1 and counts[cs[0]] == 1:
+                key = cs[0]
+                used.add(key)
+                rule.owner_matches[t.plaid_id] = {
+                    "owner_transfer_evidence": "matching outflow from " + cfg["account"],
+                    "owner_transfer_match": key,
+                }
 
 
 def load_transfer_config(path: Path) -> TransferConfig:
@@ -557,6 +746,12 @@ def match_rule(rules: list[Rule], txn: RawTxn) -> Rule | None:
             continue
         if rule.direction == "out" and txn.amount >= 0:
             continue
+        if rule.owner_transfer is not None:
+            if txn.plaid_id in rule.owner_matches and _owner_base_match(rule, txn):
+                return rule
+            continue
+        if rule.manual_review and txn.owner_details and rule.pattern.search(txn.owner_details):
+            return rule
         if any(field and rule.pattern.search(field) for field in text_fields):
             return rule
     return None
@@ -894,6 +1089,11 @@ def parse_files(
                     cash_account=mapped.cash_account or mapped.beancount,
                     securities_account=mapped.securities_account,
                     dividend_account=mapped.dividend_account or "Income:Personal:Dividends",
+                    owner_details=" ".join(dict.fromkeys(
+                        str(row[k]).strip()
+                        for k in ("description", "original_description", "original_name", "memo", "details")
+                        if row.get(k) not in (None, "") and str(row[k]).strip()
+                    )),
                 )
             )
     return txns, errors, n_pending, n_zero
@@ -1203,6 +1403,7 @@ def main(argv: list[str] | None = None) -> int:
         seen_batch.add(txn.plaid_id)
         new_txns.append(txn)
 
+    prepare_owner_transfers(rules, new_txns, parsed, root, entries)
     matches, remaining = match_transfers(new_txns, transfer_cfg, entries)
     n_matched_rows = 2 * len(matches)
 
@@ -1251,6 +1452,12 @@ def main(argv: list[str] | None = None) -> int:
                     extra_meta["transfer_resolved"] = "rule"
             split_postings, rule_meta = rule_split_postings(rule, txn)
             extra_meta.update(rule_meta)
+            if rule and rule.owner_transfer is not None:
+                extra_meta.update(rule.owner_matches.get(txn.plaid_id, {}))
+            if rule and rule.manual_review:
+                tags.append("manual-review")
+                if txn not in unmatched_review:
+                    unmatched_review.append(txn)
             block = format_transaction(
                 txn, other, extra_meta=extra_meta, tags=tags, postings=split_postings
             )

@@ -10,6 +10,13 @@
 #   min_date:    ISO YYYY-MM-DD, inclusive; skip the rule for earlier rows
 #   max_date:    ISO YYYY-MM-DD, inclusive; skip the rule for later rows
 #                (a rule without date bounds applies to every date)
+#   owner_transfer: matches only when the owner is named as sender
+#                (name_match), or when a unique unused outflow from account
+#                matches the outflow's match regex. window_days (default 5)
+#                allows the deposit to arrive that many days after the outflow.
+#                generic_match optionally limits which deposits can be paired.
+#   manual_review: true tags the transaction #manual-review and lists it in the
+#                review file.
 # Optional effects:
 #   meta:        extra transaction metadata, e.g. review: "business-guess"
 #   resolves_transfer: true clears #transfer-review; implied when the account
@@ -51,6 +58,61 @@
 # The importer reads rules/rules.yaml; this example file is the template.
 
 rules:
+
+  # Owner transfers require evidence; manual review handles unknown deposits.
+  - match: (?i)EXAMPLE PEER
+    source: Assets:ExampleBank:AcmeConsulting
+    direction: in
+    amount: '10.00'
+    account: Equity:AcmeConsulting:OwnerContributions
+    owner_transfer:
+      name_match: (?i)\bfrom\s+example\s+owner\b
+      account: Assets:ExampleBank:Checking
+      match: (?i)EXAMPLE PEER TO BUSINESS
+      generic_match: (?i)^EXAMPLE PEER CREDIT$
+      window_days: 5
+    meta:
+      transfer_kind: owner-contribution
+  - match: (?i)EXAMPLE PEER
+    source: Assets:ExampleBank:AcmeConsulting
+    direction: in
+    min_date: '2027-01-01'
+    account: Income:Uncategorized
+    manual_review: true
+    meta:
+      review: manual-transfer
+  - match: ^Example processor receipt$
+    source: Assets:ExamplePay:Cash
+    direction: in
+    min_date: '2027-01-01'
+    account: Income:AcmeConsulting:Revenue
+    meta:
+      business_confidence: high
+  - match: ^Example processor fee$
+    source: Assets:ExamplePay:Cash
+    direction: out
+    min_date: '2027-01-01'
+    account: Expenses:AcmeConsulting:Other:BankFees
+    meta:
+      business_confidence: high
+  - match: ^Example processor receipt$
+    source: Assets:ExamplePay:Cash
+    direction: in
+    max_date: '2026-12-31'
+    account: Income:Personal:OtherDeposits
+  - match: ^Example processor fee$
+    source: Assets:ExamplePay:Cash
+    direction: out
+    max_date: '2026-12-31'
+    account: Expenses:Personal:Fees
+  - match: (?i)EXAMPLE PROCESSOR PAYOUT
+    source: Assets:ExampleBank:AcmeConsulting
+    direction: in
+    account: Assets:Transfers:InTransit
+    meta:
+      transfer_kind: processor-payout
+      processor_account: Assets:ExamplePay:Cash
+
   # ---------------------------------------------------------------------------
   # Transfers and funding the matcher cannot pair (same-sign or unlinked side)
   # ---------------------------------------------------------------------------

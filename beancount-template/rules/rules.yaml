@@ -10,6 +10,13 @@
 #   min_date:    ISO YYYY-MM-DD, inclusive; skip the rule for earlier rows
 #   max_date:    ISO YYYY-MM-DD, inclusive; skip the rule for later rows
 #                (a rule without date bounds applies to every date)
+#   owner_transfer: matches only when the owner is named as sender
+#                (name_match), or when a unique unused outflow from account
+#                matches the outflow's match regex. window_days (default 5)
+#                allows the deposit to arrive that many days after the outflow.
+#                generic_match optionally limits which deposits can be paired.
+#   manual_review: true tags the transaction #manual-review and lists it in the
+#                review file.
 # Optional effects:
 #   meta:        extra transaction metadata, e.g. review: "business-guess"
 #   resolves_transfer: true clears #transfer-review; implied when the account

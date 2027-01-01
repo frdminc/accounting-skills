@@ -46,6 +46,11 @@ Each skill is a self-contained `SKILL.md` (YAML front matter with `name` and `de
 4. Adapt account names, entity names, and file layout to your own ledger or business; the skills describe generic conventions rather than any particular setup.
 5. Before acting on a fee, threshold, or deadline, have the agent re-verify it on the official source and state the date checked.
 
+The Beancount template also supports owner-transfer rules that require the
+owner's name or a matching outflow, manual-review flags, and per-account opening
+dates with generated comments. See
+[the template documentation](beancount-template/README.md#owner-transfers-manual-review-and-manual-processor-statements).
+
 ## Repository layout
 
 ```text

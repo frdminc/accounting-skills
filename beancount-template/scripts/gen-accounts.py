@@ -76,7 +76,9 @@ def generate(chart: dict) -> str:
     ]
 
     for item in chart.get("assets") or []:
-        lines.append(open_line(date, item["account"], commodity, account_meta(item)))
+        block = "".join("; " + str(comment) + "\n" for comment in item.get("comments") or [])
+        item_date = str(item.get("open_date", date))
+        lines.append(block + open_line(item_date, item["account"], commodity, account_meta(item)))
 
     lines += [
         "",
