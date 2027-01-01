@@ -1,6 +1,6 @@
 ---
 name: ma-us-accounting-taxes
-description: Use when setting up small-business bookkeeping, categorizing transactions, closing monthly books, estimating quarterly taxes, preparing 1099s, or checking US Federal and Massachusetts tax rules for sole proprietors, DBAs, or LLCs.
+description: Use when setting up small-business bookkeeping, categorizing transactions, closing monthly books, estimating quarterly taxes, preparing 1099s, filing the yearly local personal property Form of List, or checking US Federal and Massachusetts tax rules for sole proprietors, DBAs, or LLCs.
 ---
 
 # Massachusetts & US Federal Small-Business Accounting & Taxes
@@ -100,7 +100,18 @@ Run at the end of each month (or before any tax review):
   - **MA 1099-K threshold remains $600** (much lower than the federal $20k/200-txn threshold).
 - **MA PFML:** Self-employed individuals are exempt by default, or may voluntarily opt in at **0.88%** (2026 & 2027; capped at $184,500 SS wage base; 3-year commitment). Employers with W-2 staff remit **0.46%** (<25 covered workers, employee share only) or **0.88%** (>=25).
 - **MA S-Corp Owner-Employee Payroll Taxes:** Besides the **$456** MA Form 355S minimum corporate excise, an S-Corp paying W-2 wages to an owner-employee triggers **MA DUA** unemployment contributions (**2.42%** 2026 new-employer rate on the first **$15,000** of wages = **$363**), **FUTA** (**$42** per employee), and **MA PFML** (**0.46%** for employers with fewer than 25 covered individuals), plus payroll administration and Form 1120-S/355S prep. W-2 wages paid to the owner are not qualified business income for the federal **20%** QBI deduction (IRC § 199A(c)(4)). Model these before recommending an S-Corp election.
-- **Local MA Filings:** Register/renew **Business Certificate (DBA)** with the city/town clerk (M.G.L. c. 110, § 5; typically 4 years) and check local **Personal Property Tax** (**Form of List**, due **March 1** to local assessors) for business equipment/furniture.
+- **Local MA Filings:** Register/renew **Business Certificate (DBA)** with the city/town clerk (M.G.L. c. 110, § 5; typically 4 years). See the yearly **Form of List** below for local personal property tax.
+- **Yearly local Personal Property Form of List (State Tax Form 2, M.G.L. c. 59, § 29): every business, every MA town, every year:**
+  - **What:** a return of all taxable business personal property (machinery, tools and equipment, furniture and fixtures, merchandise, unregistered vehicles, etc.) **owned or held on January 1**, filed with the town's **Board of Assessors** for the *next* fiscal year. For example, property held Jan 1, 2027 goes on the **FY2028** Form of List.
+  - **Who:** individuals, sole-proprietor DBAs, partnerships, trusts, LLCs and corporations with business property in the town. Household furnishings and effects at an individual's home are exempt (G.L. c. 59, § 5, cl. 20). Business property kept at a home-based business is not exempt.
+  - **When:** due **March 1**, unless the assessors grant a written extension. Towns typically mail one notice in January and warn that it is the only notice.
+  - **Penalty for not filing:** the assessors may estimate the value (G.L. c. 59, § 36) and bill tax on that estimate. Filing late, or not at all, also limits the right to an abatement. Lists are confidential (G.L. c. 59, § 32).
+  - **Prep all year:**
+    - Keep a fixed-asset register for each business: description, year of manufacture, year of purchase, purchase price, current estimated market value, and whether it's owned or leased.
+    - Take a dated Jan 1 inventory of each business's equipment every year.
+    - Record each business's town assessor account number.
+    - Tell the assessor about any name or entity change (a DBA renamed, or moved into an LLC) on the form or in a cover note.
+  - **Calendar:** set a reminder around **Feb 1** each year for every business in each town, file by March 1, and keep a copy of the filed list with that year's tax records.
 
 ---
 
